@@ -20,7 +20,7 @@ export const presentations = {
   },
   'creator-streamer-support': {
     theme: 'creators',
-    headline: 'Keep Your Stream Engaging, Positive and On Track.',
+    headline: 'Keep livestream chat welcoming and on topic.',
     benefits: [
       ['chat', 'Chat Moderation', 'Live chat monitoring and viewer questions.'],
       ['shield', 'Spam Management', 'Support for your agreed chat rules.'],

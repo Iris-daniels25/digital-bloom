@@ -12,3 +12,20 @@
 .service-detail .package-card .package-checkout-note { font-size: .8rem; line-height: 1.5; color: #c8bdc4; margin: .65rem 0 1rem; }
 .service-detail .package-card .package-payment + .text-link { margin-top: 0; }
 .package-pay-now:focus-visible { outline: 3px solid #ffb3cf; outline-offset: 4px; }
+
+.health-check-purchase .health-check-purchase-disclosure,
+.service-detail .package-card .health-check-purchase .health-check-purchase-disclosure {
+  margin: .5rem 0 0;
+  padding: .5rem .625rem;
+  color: #e0cfd9;
+  background: #140f17;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.health-check-purchase-disclosure a {
+  color: #ffb3cf;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.health-check-purchase-disclosure a:focus-visible { outline: 2px solid #ffb3cf; outline-offset: 3px; }
+#website-health-check-refund-cancellation-policy { scroll-margin-top: 7rem; }

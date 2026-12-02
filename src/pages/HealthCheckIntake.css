@@ -1,0 +1,27 @@
+.contact-page.health-intake { padding-top: clamp(1.25rem, 4vw, 2.5rem); }
+.health-intake .intake-home {
+  display: inline-block;
+  width: 11rem;
+  border-radius: 6px;
+}
+.health-intake .intake-home img { display: block; width: 100%; height: 3rem; object-fit: cover; border-radius: inherit; }
+.health-intake .inquiry-form .intake-authorization {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+}
+.health-intake .intake-authorization input {
+  flex: none;
+  width: 1.5rem;
+  min-height: 1.5rem;
+  margin: 0;
+  accent-color: #bf1c54;
+}
+.health-intake .intake-field-hint {
+  margin: .25rem 0 0;
+  color: #d3cbd1;
+  font-size: .9rem;
+}
+.health-intake .inquiry-form input[hidden] { display: none; }
+.health-intake a:focus-visible { outline: 3px solid #ffb3cf; outline-offset: 4px; }

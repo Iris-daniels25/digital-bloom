@@ -1,30 +1,28 @@
-import { serviceCatalog } from './pages/serviceData'
+import { routes, routePath } from './config/routes.js'
 
-// GitHub Pages cannot rewrite nested paths. Recover only recognized app routes.
-const allowed = new Set([
-  '/privacy',
-  '/terms',
-  '/contact',
-  '/services',
-  ...serviceCatalog.map((service) => `/services/${service.slug}`),
-])
-const params = new URLSearchParams(window.location.search)
-const route = params.get('route')
-if (route) {
-  const recovered = new URL(route, window.location.origin)
-  if (
-    recovered.origin === window.location.origin &&
-    allowed.has(recovered.pathname)
-  ) {
-    window.history.replaceState(
-      {},
-      '',
-      `${recovered.pathname}${recovered.search}${recovered.hash}`,
-    )
+const url = new URL(window.location.href)
+const legacyRoute = url.pathname === '/' && url.searchParams.get('route')
+let destination = url
+if (legacyRoute) {
+  try {
+    const recovered = new URL(legacyRoute, url.origin)
+    if (recovered.origin === url.origin && Object.hasOwn(routes, routePath(recovered.pathname))) {
+      for (const [key, value] of url.searchParams) {
+        if (key !== 'route' && !recovered.searchParams.has(key)) recovered.searchParams.set(key, value)
+      }
+      if (!recovered.hash) recovered.hash = url.hash
+      destination = recovered
+    }
+  } catch {
+    // Ignore malformed legacy bookmarks.
   }
 }
-
-// Keep old Shop bookmarks useful while keeping the archived shop private.
-if (window.location.pathname === '/' && window.location.hash === '#shop') {
-  window.history.replaceState({}, '', `/services${window.location.search}`)
+if (destination.pathname === '/' && destination.hash === '#shop') {
+  destination.pathname = '/services/'
+  destination.hash = ''
 }
+if (destination.pathname === '/' && destination.hash === '#skinsense-waitlist') {
+  destination.pathname = '/skinsense/'
+  destination.hash = ''
+}
+if (destination.href !== window.location.href) window.history.replaceState({}, '', destination)

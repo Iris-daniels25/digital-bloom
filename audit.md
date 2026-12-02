@@ -263,3 +263,87 @@ Automatic deployment: https://github.com/Iris-daniels25/digital-bloom/actions/ru
 Production/public status: https://thedigitalbloom.co/ displays Coming Soon. COMING_SOON_ENABLED remains true. Coming Soon source/styles, Google Forms, Stripe links, service descriptions/pages, pricing, and booking remain unchanged. No full-site publication occurred. No comprehensive website audit or additional live form/payment tests were performed.
 
 Completion record: This audit-only follow-up will be committed and pushed with [skip ci], preserving the already-verified website artifact and avoiding another automatic deployment for documentation alone. No runtime changes were made after the passing checks, so application checks need not be repeated for this audit-only entry. Next steps/limitations: No public-site safety issue found; the GitHub run's overall final conclusion remains to be observed. The comprehensive website audit remains deferred.
+
+
+## 2026-12-02 14:47:46 UTC — Comprehensive pre-launch remediation
+
+**Result** Readiness increased from 56/100 to 77/100. Of the 23 audit issues, 11 are resolved, 10 are partially resolved, 1 is blocked and 1 is deferred. Recommendation is **NOT READY TO LAUNCH**.
+
+**Changes and affected surfaces** Added GitHub Pages-compatible static entries, a real static 404, route metadata, sitemap and robots policy. Updated Home, Services and all four service details, Contact, Coming Soon, SkinSense, Community, Privacy, Terms, navigation and footer. Public scheduled checkout was replaced with availability inquiries and approved 50% private reservation-deposit copy. Website projects now describe scope approval and a written quote before invoicing. The $49 Health Check keeps the existing credit and now states the 2–3-business-day intake-to-delivery window. Its checkout remains gated. Form success requires positive JSON acknowledgment, failures retain input, and optional signup endpoints stay closed until configured. Updated contrast and focus, optimized images, removed archived shop code from the bundle and improved CI release gates. The built artifact uses about 1.1 MB on disk.
+
+**Files modified** `.env.example`, `.github/workflows/deploy.yml`, `COMING_SOON.md`, `README.md`, `index.html`, `package.json`, `package-lock.json`, `playwright.config.js`, `public/404.html`, `src/App.jsx`, `src/UXPolish.css`, `src/components/PackagePayment.jsx`, `src/components/ServiceInquiry.css`, `src/components/ServiceInquiry.jsx`, `src/components/submitInquiry.js`, `src/config/paymentLinks.js`, `src/main.jsx`, `src/pages/ComingSoon.jsx`, `src/pages/ComingSoon.module.css`, `src/pages/ContactPage.jsx`, `src/pages/ServiceDetailHero.jsx`, `src/pages/ServicePages.jsx`, `src/pages/serviceData.js`, `src/pages/servicePresentation.js`, `src/routeRecovery.js`, `tests/inquiry.spec.js` and `audit.md`.
+
+**Files created** `REMEDIATION_REPORT.md`, `BUSINESS_POLICIES.md`, `OWNER_DECISIONS.md`, `CUSTOMER_WORKFLOWS.md`, `LAUNCH_CHECKLIST.md`, `scripts/check-static-pages.js`, `scripts/static-pages.js`, `src/assets/Facebook_Logo_Primary.webp`, `src/assets/Instagram_Glyph_Gradient.webp`, `src/assets/Pink Lotus Beauty Studio Consultation.webp`, `src/assets/skinsense-showcase.webp`, `src/components/submitSignup.js`, `src/config/routes.js` and `tests/launch.spec.js`. Original audit and unrelated working-tree edits were preserved.
+
+**Verification** Clean temporary lockfile install, lint, both production builds and static checks passed. npm audit reported zero known vulnerabilities. Playwright passed 15 tests with mocked or blocked external requests. Chromium rendered 70 route/mode combinations at five widths, checked 65 local link targets, verified genuine local static 404s, and passed keyboard tests. axe-core found no violations under scanned rules on release routes or the four locally configured form screens after corrections. Survey and social targets returned HTTP 200 on read-only GET. Pattern scan found no common private credentials. Earlier test-selector, contrast and keyboard focus failures were corrected. A disconnected loopback server interrupted one sweep; the repeat completed. No live integrations, real payments, hosted GitHub Actions or GitHub Pages deployment, screen readers, or non-Chromium browsers were tested during remediation.
+
+**Outstanding** Owner Stripe access must close the old scheduled links and verify private invoices, Health Check terms and fulfillment, and merchant display, tax and product description settings. Finalize seller, inquiry and support contact, billing and cancellation/retention terms, and privacy disclosures. Verify Formspree delivery, optional signup endpoints, consent, unsubscribe and Google/account setup. Recheck direct routes, indexing and workflow behavior on authorized GitHub Pages release. Coming Soon remains enabled. No commit, push, deployment, real submission or payment occurred. All details and manual steps are in the remediation report and launch checklist.
+
+
+## 2026-12-02 15:06:45 UTC — Codespaces inquiry configuration
+
+The workspace had no local Vite inquiry endpoint, which causes the shared inquiry form to show its fallback before sending a request. Created ignored `.env.development.local` using the existing public Formspree URL and documented the setup in `README.md`. Updated this log. Affected surfaces are Contact and service inquiries in the Codespaces development preview. Coming Soon remains enabled and no production configuration, deployment or commit was performed.
+
+The running server on 5173 loaded the new endpoint. Chromium intercepted exactly one POST to that URL and showed confirmation after a mocked acknowledgment. Lint and whitespace checks passed. Production build was not rerun for this development-only configuration and documentation change. No live submission was sent and mailbox delivery remains unverified. If a fresh inquiry appears in Formspree without a notification email, check that form’s notification settings and the recipient’s spam folder.
+
+
+## 2026-12-02 15:35:27 UTC — Website Health Check intake
+
+Created the direct `/website-health-check/intake/` route in both site modes. It uses the existing Formspree transport, requires provider acknowledgment, retains entries on failure, blocks duplicate submission within the current page, and validates the authorization and five-page maximum. Payment references are used for manual matching in Stripe. The page prohibits passwords, login credentials and card details, preserves the existing scope and credit, and explains report delivery by email 2–3 business days after verification and complete intake. Updated the service description, privacy notice and launch documents. Recorded the owner's confirmation that the scheduled-service invoice sandbox test passed and all five legacy payment links were deactivated.
+
+**Files created** `src/pages/HealthCheckIntake.jsx`, `src/pages/HealthCheckIntake.css`, `src/pages/healthCheckTerms.js`, `tests/health-check-intake.spec.js`, `WEBSITE_HEALTH_CHECK_STRIPE.md` and `CANCELLATION_REFUND_DRAFTS.md`. **Files modified** `src/main.jsx`, `src/config/routes.js`, `src/App.jsx`, `src/pages/ServicePages.jsx`, `BUSINESS_POLICIES.md`, `CUSTOMER_WORKFLOWS.md`, `OWNER_DECISIONS.md`, `LAUNCH_CHECKLIST.md` and `audit.md`.
+
+**Verification** Lint, production build, 11-route artifact validation, whitespace check and all 17 Playwright tests passed. Targeted tests exercised the five-page limit, ownership, URL validation, in-flight duplication, preserved inputs, mocked acknowledgments and focus. Local static Chromium opened the extensionless route, verified the noindex metadata and Coming Soon homepage, and reported no overflow or axe violations under the scanned rules at 320, 768 and 1440 px. A tablet capture was inspected. No live intake, Stripe payment, dashboard changes, deployment or commit was performed.
+
+**Outstanding** The owner must configure the Health Check Stripe redirect and invoice instructions, confirm merchant/tax/receipt settings and approve the separate cancellation/refund drafts. Verify the Health Check-specific payment, intake and notification handoff in an approved environment before enabling its checkout. Coming Soon remains enabled and Health Check checkout stays disabled.
+
+
+## 2026-12-02 15:41:56 UTC — Health Check intake logo
+
+Replaced the upper-left text link on `/website-health-check/intake/` with the existing Digital Bloom logo. The logo links home, has an accessible name, and uses a pale pink background so the original dark lettering is legible. Modified `src/pages/HealthCheckIntake.jsx`, `src/pages/HealthCheckIntake.css` and this audit log.
+
+Lint, production build, 11-route artifact verification and whitespace checks passed. Local Chromium verified logo loading, keyboard focus and Enter navigation to the Coming Soon homepage at 320 and 1440 px. No outstanding issues for this change. Coming Soon remains enabled. No deployment or commit occurred.
+
+
+## 2026-12-02 15:44:36 UTC — Upfront Website Health Check payment
+
+Configured the owner-activated Stripe Payment Link as the primary action on the Website Health Check promotion and package card in the full site. The customer pays $49 USD before applicable tax, then completes intake with their URL and reference. Customers who have already paid can go straight to the intake. Scheduled-service package controls still use availability inquiries. The scope, credit terms and separate manual payment verification remain in effect.
+
+**Files modified** `src/config/paymentLinks.js`, `src/components/PackagePayment.jsx`, `src/pages/ServicePages.jsx`, `tests/launch.spec.js`, `BUSINESS_POLICIES.md`, `CUSTOMER_WORKFLOWS.md`, `OWNER_DECISIONS.md`, `LAUNCH_CHECKLIST.md`, `WEBSITE_HEALTH_CHECK_STRIPE.md` and `audit.md`.
+
+**Verification** Lint, whitespace, Coming Soon and isolated full-site builds and static checks passed. All 17 Playwright tests passed, including the two approved checkout CTAs, the intake link and the absence of checkout on scheduled-service pages. The Coming Soon artifact omits the checkout URL. The isolated full bundle contains only the approved Health Check Stripe URL. A read-only checkout visit showed Website Health Check at $49.00 before applicable tax. No payment, customer data submission, dashboard modification, deployment or commit occurred.
+
+**Outstanding** Verify or configure the Stripe post-payment handoff to the intake and approve final refund terms before publishing the full website. The live redirect and payment fulfillment were not tested. Coming Soon remains enabled in the workspace.
+
+
+## 2026-12-02 15:54:48 UTC — Intake logo and checkout button copy
+
+Changed the upper-left intake homepage link to use `public/digital-bloom-social.png` and sized the existing wordmark image for the header. Both Website Health Check checkout buttons now say “Pay $49 USD” and navigate in the same tab. Removed the payment provider and reference wording from the promotional CTA area. The intake still asks for a payment reference so the owner can match payments separately.
+
+**Files modified** `src/pages/HealthCheckIntake.jsx`, `src/pages/HealthCheckIntake.css`, `src/pages/ServicePages.jsx`, `src/components/PackagePayment.jsx`, `tests/health-check-intake.spec.js`, `tests/launch.spec.js` and `audit.md`.
+
+**Verification** Lint, production build, 11-route artifact and whitespace checks passed. Both targeted Playwright tests passed, including image loading, the homepage link, both button labels and same-tab link attributes. The full suite was not rerun. There are no outstanding issues for this edit. Coming Soon remains enabled. No deployment, submission to a production integration, or payment occurred.
+
+
+## 2026-12-02 16:09:38 UTC — Owner-approved refund, cancellation and reservation policies
+
+Updated the service pages, scheduled-service FAQs, Terms, Website Health Check intake and operating documents. Implemented the 48-hour balance and rescheduling rules, short-notice full payment, grace period, cancellation/no-show refund handling, business cancellation choices, written refund procedures, the 30-calendar-day intake deadline, 14-calendar-day correction period and refund adjustments to unused credits. Recorded the day 0, 7, 14, 23 and 30 manual workflow and email templates. Reviewed the repository for conflicting active wording. Historical audit entries remain historical. Removed the approved operational decisions from the outstanding list.
+
+The incomplete-order refund restriction, including exceptions and consumer rights, remains in the legal-review draft only. The website checkout CTA is gated pending legal review, verified disclosure before payment and handoff verification. The owner-provided checkout URL remains recorded. The intake is available to existing purchasers. No external Stripe settings were modified. No automation, emails, closures, refunds, payments, commits, pushes or deployments occurred. Coming Soon remains enabled.
+
+**Files modified** `src/App.jsx`, `src/config/paymentLinks.js`, `src/pages/ServicePages.jsx`, `src/pages/HealthCheckIntake.jsx`, `src/pages/healthCheckTerms.js`, `tests/launch.spec.js`, `BUSINESS_POLICIES.md`, `OWNER_DECISIONS.md`, `CUSTOMER_WORKFLOWS.md`, `REMEDIATION_REPORT.md`, `LAUNCH_CHECKLIST.md`, `WEBSITE_HEALTH_CHECK_STRIPE.md`, `CANCELLATION_REFUND_DRAFTS.md` and `audit.md`. **Files created** `src/pages/servicePolicies.js` and `CUSTOMER_EMAIL_TEMPLATES.md`.
+
+**Verification** Lint, whitespace, the normal Coming Soon build, an isolated full-site production build and both 11-route artifact checks passed. All 18 mocked Chromium regression tests passed, including booking timing and FAQs, refund and correction terms, direct intake access, support contact and withholding the checkout link and legal-review text. No live Stripe flow or refund, live email, GitHub Actions or deployment was tested.
+
+**Remaining launch blockers** Legal review and approved disclosure of the incomplete-order refund restriction before payment, review of the previously activated external Stripe link, and verification of Stripe post-payment instructions, intake/notification delivery, customer-facing invoice terms and remaining seller, mailbox, billing, tax, privacy and release items in the launch checklist.
+
+
+## 2026-12-02 16:14:09 UTC — Mandatory Health Check pre-payment disclosure
+
+Added one shared checkout component that renders the owner's exact disclosure immediately below each $49 Website Health Check purchase button. The 14 px text is visible without interaction and linked to a dedicated Refund & Cancellation Policy section. The button references the notice for assistive technology. Synchronized the approval-ready service, policy, intake, confirmation, email, reusable invoice and fulfillment language. Preserved the approved 14-calendar-day correction period and prior protections. Documented direct Stripe checkout and invoice disclosure checks so buyers arriving outside the website also see the terms before payment.
+
+**Files modified** `src/components/PackagePayment.jsx`, `src/components/PackagePayment.css`, `src/pages/healthCheckTerms.js`, `src/pages/ServicePages.jsx`, `src/pages/HealthCheckIntake.jsx`, `src/App.jsx`, `tests/launch.spec.js`, `CANCELLATION_REFUND_DRAFTS.md`, `WEBSITE_HEALTH_CHECK_STRIPE.md`, `CUSTOMER_EMAIL_TEMPLATES.md`, `CUSTOMER_WORKFLOWS.md`, `LAUNCH_CHECKLIST.md` and `audit.md`.
+
+**Verification** Lint, whitespace, production builds and 11-route artifact checks passed. All 18 mocked Playwright regression tests passed. An initial isolated scan found the package card overriding the intended font size. After correcting the CSS, the release-ready loopback build rendered both buttons and identical adjacent notices at 320, 768 and 1440 px. Computed contrast was 12.69:1 for text and 11.35:1 for the link. Verified the link and full policy section, the correction period, and the matching intake notice. External requests were blocked during isolated testing. The ordinary build excludes the pending restriction.
+
+**Outstanding** Legal review of the non-refundable expiration provision, and owner-authorized configuration and verification of that notice in the direct Stripe checkout and invoice paths. Site checkout stays gated, Coming Soon remains enabled, and no deployment, payment or live Stripe change occurred.

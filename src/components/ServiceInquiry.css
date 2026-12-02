@@ -22,7 +22,7 @@
   min-width: 0;
   padding: .85rem;
   margin-top: .5rem;
-  border: 1px solid #775866;
+  border: 1px solid #a17788;
   border-radius: 5px;
   background: #110f13;
   color: #f4f4f2;
@@ -33,7 +33,7 @@
 .inquiry-form textarea { resize: vertical; }
 .inquiry-full { grid-column: 1 / -1; }
 .inquiry-form .button { justify-self: start; min-height: 48px; text-align: center; white-space: normal; }
-.shared-inquiry .button-primary { color: #fff; background: linear-gradient(120deg, #ff347b, #e91d63); border: 1px solid #ff5a92; border-radius: 4px; }
+.shared-inquiry .button-primary { color: #fff; background: linear-gradient(120deg, #bf1c54, #ad1248); border: 1px solid #ff5a92; border-radius: 4px; }
 .shared-inquiry .button-primary:hover { background: #cf1857; }
 .shared-inquiry .button-primary:disabled { opacity: .65; cursor: default; }
 .inquiry-form .inquiry-privacy { color: #cbc1c8; font-size: .85rem; margin: 0; }

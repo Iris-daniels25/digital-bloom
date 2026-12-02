@@ -9,15 +9,15 @@ export default function ContactPage() {
         <nav className="contact-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span>Contact</span></nav>
         <header className="contact-hero">
           <p className="contact-eyebrow">CONTACT DIGITAL BLOOM</p>
-          <h1>Let's Grow<br />Something Together.</h1>
-          <p>Tell us about your technology needs, your next project, or where you could use a little support. We’re here to help you explore a practical next step.</p>
+          <h1>Tell us what you need help with.</h1>
+          <p>Ask about a service, describe your project, or tell us what you need help with. We respond within one business day.</p>
           <img className="contact-lotus" src={lotusImage} alt="" width="600" height="600" />
         </header>
         <div className="contact-layout">
           <ServiceInquiry />
           <aside className="contact-connect" aria-labelledby="contact-connect-title">
-            <h2 id="contact-connect-title">A conversation is a good place to start.</h2>
-            <p>From your first website to a virtual event or everyday digital confidence, let’s talk about what would help you move forward.</p>
+            <h2 id="contact-connect-title">Email Digital Bloom</h2>
+            <p>Use this email for service questions or help with an existing order or booking.</p>
             <a className="contact-email" href="mailto:hello@thedigitalbloom.co">hello@thedigitalbloom.co <span aria-hidden="true">↗</span></a>
             <div className="contact-community">
               <h3>Stay in the loop.</h3>

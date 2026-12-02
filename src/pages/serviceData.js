@@ -28,7 +28,7 @@ export const serviceCatalog = [
     imageHeight: 346,
     title: 'Creator & Streamer Support',
     intro:
-      'Stay present on stream with a Stream Mod who helps keep live chat welcoming, organized, and on topic.',
+      'Stay focused on your livestream while a moderator helps manage comments, questions, and spam.',
   },
   {
     slug: 'senior-digital-safety-academy',
@@ -127,7 +127,7 @@ export const packages = {
     ],
   ],
   admin: [
-    ['Admin On-Demand', '$40/hour', 'Two-hour minimum.'],
+    ['Admin On-Demand', '$40/hour', 'Two-hour minimum ($80 USD).'],
     ['Admin Essentials', '$175/month', 'Five admin hours.'],
     ['Admin Partner', '$325/month', 'Ten admin hours.'],
     ['Business Operations Partner', '$600/month', 'Twenty admin hours.'],
@@ -198,5 +198,5 @@ export const categoryPackages = [
   packages.academy,
 ]
 export function inquiryHref(category, selected = '') {
-  return `/contact?service=${encodeURIComponent(selected === 'Website Health Check' ? 'website-health-check' : category)}${selected ? `&package=${encodeURIComponent(selected)}` : ''}#inquiry`
+  return `/contact/?service=${encodeURIComponent(selected === 'Website Health Check' ? 'website-health-check' : category)}${selected ? `&package=${encodeURIComponent(selected)}` : ''}#inquiry`
 }

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { submitInquiry } from '../src/components/submitInquiry.js'
 
-const endpoint = 'https://formspree.io/f/xjyywkkn'
+const endpoint = 'https://formspree.io/f/mockinquiry'
 
 test.beforeEach(async ({ page }) => {
   // Block all external traffic by default: tests must never send real inquiries.
@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 
 async function fill(page) {
   await page.getByLabel('Name', { exact: false }).first().fill('Test Customer')
-  await page.getByLabel(/^Email/).fill('test@example.com')
+  await page.getByRole('textbox', { name: /^Email/ }).fill('test@example.com')
   await page.getByLabel('Business/Organization').fill('Test Organization')
   await page.getByLabel('Project Details').fill('Mocked inquiry only')
 }
@@ -35,6 +35,10 @@ test('validation, conditional phone, package payload, pending lock and confirmed
   await page.getByLabel('Preferred Contact Method').selectOption('Phone')
   await page.getByRole('button', { name: 'Send Inquiry' }).click()
   await expect(page.getByText('Enter a phone number including your area or country code.')).toBeVisible()
+  await page.getByLabel('Phone number').fill('-------')
+  await page.getByRole('button', { name: 'Send Inquiry' }).click()
+  await expect(page.getByText('Enter a phone number including your area or country code.')).toBeVisible()
+  expect(calls).toBe(0)
   await page.getByLabel('Phone number').fill('+1 555 123 4567')
   await page.getByRole('button', { name: 'Send Inquiry' }).click()
   await expect(page.getByRole('button', { name: 'Sending' })).toBeDisabled()
@@ -53,12 +57,13 @@ test('validation, conditional phone, package payload, pending lock and confirmed
   await expect(page.getByRole('button', { name: 'Inquiry Sent' })).toBeDisabled()
 })
 
-for (const scenario of ['validation', 'rate-limit', 'server', 'network', 'rejected-success']) {
+for (const scenario of ['validation', 'rate-limit', 'server', 'network', 'rejected-success', 'unexpected-json']) {
   test(`${scenario} failure retains entries and permits a corrected retry`, async ({ page }) => {
     let calls = 0
     await page.route(endpoint, route => {
       calls++
       if (calls > 1) return route.fulfill({ json: { ok: true } })
+      if (scenario === 'unexpected-json') return route.fulfill({ json: { accepted: 'unknown' } })
       if (scenario === 'network') return route.abort('failed')
       if (scenario === 'server') return route.fulfill({ status: 500, body: '<html>Error</html>' })
       return route.fulfill({ status: scenario === 'validation' ? 422 : scenario === 'rate-limit' ? 429 : 200, json: { ok: false, errors: [{ message: 'Please try again later.' }] } })
@@ -68,7 +73,7 @@ for (const scenario of ['validation', 'rate-limit', 'server', 'network', 'reject
     await page.getByRole('button', { name: 'Send Inquiry' }).click()
     await expect(page.getByRole('alert')).toContainText('Your entries are still here.')
     await expect(page.getByLabel('Project Details')).toHaveValue('Mocked inquiry only')
-    await expect(page.getByLabel(/^Email/)).toHaveValue('test@example.com')
+    await expect(page.getByRole('textbox', { name: /^Email/ })).toHaveValue('test@example.com')
     await expect(page.getByRole('heading', { name: /Thank you!/ })).toHaveCount(0)
     await page.getByRole('button', { name: 'Send Inquiry' }).click()
     await expect(page.getByRole('heading', { name: /Thank you!/ })).toBeVisible()

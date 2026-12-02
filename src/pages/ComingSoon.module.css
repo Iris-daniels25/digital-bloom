@@ -20,8 +20,8 @@
 .hero h1 span { color: var(--launch-pink); font-family: 'Kaushan Script', cursive; font-weight: 400; letter-spacing: -.03em; }
 .intro { max-width: 51ch; margin: 0 auto; text-wrap: pretty; color: var(--color-text-muted); font-size: 1.05rem; }
 .root .primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.8rem; min-height: 48px; padding: .9rem 1.25rem; border: 1px solid transparent; border-radius: 2px; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: none; cursor: pointer; }
-.root .primary { background: var(--launch-pink); color: #FFFFFF; }
-.root .primary:hover:not(:disabled) { background: var(--launch-pink); box-shadow: inset 0 0 0 2px #FFFFFF; }
+.root .primary { background: #b91d49; color: #FFFFFF; }
+.root .primary:hover:not(:disabled) { background: #b91d49; box-shadow: inset 0 0 0 2px #FFFFFF; }
 .root .primary:disabled { opacity: .65; cursor: wait; }
 .note { margin: 1.25rem 0 0; color: var(--color-text-muted); font-size: .75rem; }
 .waitlist { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; padding: 3rem; border: 1px solid var(--launch-line); background: #141518; scroll-margin-top: 2rem; }
@@ -30,9 +30,9 @@
 .small { color: var(--color-text-muted); font-size: .75rem; }
 .form { position: relative; display: grid; gap: 1rem; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.form label { display: grid; gap: .45rem; font-size: .75rem; font-weight: 600; }
-.form input:not([type='checkbox']), .form select { width: 100%; min-width: 0; border: 1px solid var(--launch-line); border-radius: 2px; padding: .8rem; background: #08090b; color: var(--color-cream); font: inherit; font-size: .9rem; }
-.form .consent { display: flex; align-items: flex-start; gap: .7rem; color: var(--color-text-muted); font-size: .72rem; font-weight: 400; }
+.form label { display: grid; gap: .45rem; font-size: .95rem; font-weight: 600; }
+.form input:not([type='checkbox']), .form select { width: 100%; min-width: 0; border: 1px solid #72747a; border-radius: 2px; padding: .8rem; background: #08090b; color: var(--color-cream); font: inherit; font-size: .9rem; }
+.form .consent { display: flex; align-items: flex-start; gap: .7rem; color: var(--color-text-muted); font-size: .9rem; font-weight: 400; }
 .consent input { flex-shrink: 0; width: 1rem; height: 1rem; margin: .2rem 0 0; accent-color: var(--color-accent); }
 .form .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; }
 .form .primary { justify-self: start; }

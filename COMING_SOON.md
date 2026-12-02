@@ -1,21 +1,9 @@
-# Temporary pre-launch page
+# Coming Soon and launch builds
 
-The temporary page is active when `COMING_SOON_ENABLED` in `src/config/siteMode.js` is `true`.
+`src/config/siteMode.js` controls Coming Soon. Keep it set to `true` until the owner approves launch. Privacy and Terms are readable in both modes.
 
-To restore the completed website, change that one setting to `false`, then run the usual build. `src/main.jsx` renders the original App in its original StrictMode wrapper. No routes, files, assets, or content need to be reconstructed. The full-site preview described below is development-only; production ignores it.
+Run `npm run dev` and add `?preview=full` in a browser tab to see the full site. Use `?preview=reset` to clear the override. The production build ignores both. Use a loopback-only or access-controlled preview when working on a release candidate.
 
-The standalone page lives in `src/pages/ComingSoon.jsx`; its CSS Module is isolated from the completed site. Existing global styles and the original App remain unchanged.
+`npm run build` generates static route entry points, a sitemap and robots.txt alongside Vite's assets. Coming Soon hides commercial pages from indexing and omits those pages from the sitemap. To test an isolated full-site build, copy the project outside the live workspace, set the flag to false only in that copy, and build there. Use a static server that returns the bundled 404 page with status 404 for unknown paths.
 
-The waitlist uses the existing Google Apps Script community signup endpoint and payload schema, with source `Digital Bloom Pre-Launch`. Like the existing form, the endpoint uses `no-cors`, so the browser cannot inspect server acceptance. The acknowledgement therefore reports that the request was sent, rather than claiming a confirmed subscription. Verify receipt in the connected system before launch; no real signup was submitted during implementation.
-
-The second CTA uses the existing `hello@thedigitalbloom.co` email, as confirmed by the user. Footer Instagram and Facebook links use the URLs supplied by the user. No discovery-booking URL exists in the repository.
-
-Validation baseline: clean working tree; existing production build passed. Working-tree SHA-256 hashes of all 28 tracked files were recorded in `/private/tmp/digital-bloom-prelaunch-baseline.json` before editing. Only `src/main.jsx` is expected to differ.
-
-Completed validation: production builds passed with the setting both true and false; lint passed. All 27 other tracked files matched their working-tree baseline hashes after implementation. The final setting is true. Browser rendering and live backend receipt were not tested in this session.
-
-## Development preview and production safety
-
-Keep `COMING_SOON_ENABLED = true` for public deployment. During local Vite development, `?preview=full` enables the completed website for the current browser tab; `?preview=reset` clears that tab’s preview flag. Every preview override in `src/main.jsx` is gated by `import.meta.env.DEV`. Vite removes that override from production JavaScript, so neither query parameters nor a stored preview flag can enable the full website on the public production build.
-
-Deploy only the output of `npm run build` (`dist/`), as configured in `.github/workflows/deploy.yml`. Never publish the Vite development server as the public website. Check the production build’s default route, service/contact routes, `?preview=full`, and a manually seeded preview session flag before release. The existing Coming Soon page and signup integration remain in place.
+GitHub Actions runs the release checks on pull requests and main pushes. Publishing requires a separate manual dispatch from main. See [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md) for owner approvals, account configuration, and verification.

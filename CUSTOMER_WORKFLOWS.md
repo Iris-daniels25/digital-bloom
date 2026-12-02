@@ -1,0 +1,49 @@
+# Customer workflows
+
+The website records customer requests through approved provider endpoints. Staff handle orders and follow-up manually. “Received” confirms provider acknowledgment. Verify the owner's inbox separately. Keep card data and passwords out of forms and email.
+
+| Workflow | Customer sees and submits | Owner receives and does | Next customer communication, payment and delivery | If something fails |
+|---|---|---|---|---|
+| General inquiry | Request Assistance form with name, email, service, details, and optional organization. Phone is required when selected. | Formspree inquiry notification and record once verified. Check the inbox and provider dashboard, then triage. | Reply by the preferred method within one business day. Quote or forward to the relevant service process. The form collects no payment. | Form retains entries when acknowledgment fails and offers retry or email. Owner checks dashboard and avoids replying twice to a duplicate. |
+| Website design and development | Package price, inclusions, revisions and estimates. Sends a project inquiry. | Review website goals, content, integrations, accessibility needs and approval responsibilities. Consult and prepare a written quote. | Send the quote with deliverables, revisions, dependencies, timing and approved payment terms. After written scope approval, invoice privately. Deliver and confirm launch handoff. Existing delivered-work bug-fix window is 30 days. | If scope, content, access or approvals are missing, confirm a revised schedule or quote before extra work. Route billing disputes to customer support. |
+| Website Health Check | $49 USD before taxes, review of up to five pages, written recommendations, 2–3 business days after payment verification and complete intake. Customers pay upfront through Stripe, then open the dedicated intake. | Verify the Stripe payment notification and intake separately. Record the URL, context, when intake was complete and the delivery deadline. | Stripe confirmation and invoice instructions link to `/website-health-check/intake/`. Match the submitted reference and payment email against a successful payment in Stripe before beginning. Deliver the written report. Explain credit eligibility and apply the $49 once to a qualifying approved project. | Verify transaction status before asking the customer to retry. Request missing information without collecting passwords. Use the approved refund process below. |
+| Meetings and webinars | Published package and Check availability. Include date, time zone, platform, duration and support needs. | Check staffing, permissions, run-of-show and deliverables. Confirm availability and scope in writing and share approved booking terms. | Privately invoice 50% reservation deposit. Confirm reservation after receipt. Invoice/collect the balance 48 hours before service, or collect full payment upfront for bookings within 48 hours. Confirm access, rehearsal and permitted recording, deliver support and send agreed reporting. | Resolve unclear date, missing permissions or payment before confirming. Use the applicable approved cancellation/reschedule terms and record customer communication. |
+| Livestream moderation | Published package and Check availability. Include platform, date, time zone, duration and moderation needs. | Confirm staff, access, chat rules and escalation authority. | Send approved scope and private deposit invoice, then request the balance 48 hours before service, or collect full payment upfront for bookings within 48 hours. Use moderator permissions, deliver agreed coverage and provide any agreed handoff. | If account permissions, timing or staffing fail, contact the customer and follow the approved change or refund terms. |
+| Monthly support | Quoted or listed monthly package and an inquiry. Shares expected hours, priorities and recurring schedule. | Check capacity and define usage tracking, billing, renewals, cancellation and availability with the customer. | Send a written agreement and approved invoice schedule before commencing. Track usage and deliver the agreed support. | Warn as limits approach. Seek written approval for additional time or scope. Follow approved renewal and unused-hour terms. |
+| Academy inquiry | Available workshops/coaching by inquiry and visibly planned classes. Shares audience, group size, access needs and proposed dates. | Confirm format, accessibility, availability and price. Label questions about future classes separately from confirmed bookings. | Send a proposal and scheduling details. For a scheduled booking, use the approved private invoice process. Deliver the agreed workshop or coaching. | If no date or class exists, explain the status without taking payment or implying enrollment. |
+| Newsletter and waitlists | Separate Community and SkinSense notices, consent and privacy link when configured. Form hides if the endpoint is absent. | Verified dedicated provider record with list, source and consent. Add or sync to the approved mailing list only after verifying consent. | Acknowledge receipt on the site after provider acceptance. Send relevant updates only via the chosen list and include unsubscribe. No payment. | Keep lists separate, deduplicate, handle unsubscribe and deletion, and investigate provider errors. Legacy Google Apps Script should not collect new website submissions through the old opaque request. |
+| Post-payment assistance | Email link and approved receipt/support instructions. Provide service and invoice reference without card details. | Match sender and reference against invoice/Stripe. Confirm receipt, verify delivery state and record issue. | Reply with next action, correct records or use the approved rescheduling/refund process below. | Avoid duplicate charges. Escalate unresolved payment or account issues to the provider and keep the customer informed. |
+
+Provider and account steps are listed in [OWNER_DECISIONS.md](OWNER_DECISIONS.md). Several provider and payment steps require owner testing before any live customer is asked to use them.
+
+See [Website Health Check Stripe setup](WEBSITE_HEALTH_CHECK_STRIPE.md) for the handoff and sandbox checklist.
+
+## Manual Health Check order timeline
+
+| Day | Owner action |
+|---|---|
+| 0 | Verify the purchase in Stripe, create an order record and send the confirmation with intake link and the calendar date all information is due. |
+| 7 | If incomplete, send the first reminder listing missing information and the original deadline. |
+| 14 | If incomplete, send the second reminder. Ask about accessibility or submission problems. |
+| 23 | If incomplete, send the final notice with the deadline and impending closure using legally cleared language. |
+| 30 | Review incomplete orders individually, including open cancellations, intake outages, accessibility issues, any business-caused delay, and extenuating circumstances. Once the restriction is legally cleared and was disclosed before payment, manually close eligible orders without automatic refund. Hold for individual review if the restriction was not disclosed or cannot apply. Process refunds required by law. |
+
+Track purchase date, due date, verification, documents received, first work, report delivery, reminders and exception decisions. When a report is delivered, record the 14-calendar-day correction window. For a full or partial refund, reconcile unused credit against the net assessment fee. Record zero credit when no assessment was completed for an expired order. Review previously applied credits manually.
+
+## Manual scheduled bookings and refunds
+
+1. Confirm scope, availability, time zone and applicable grace period. Send written terms before invoicing. For bookings within 48 hours collect full payment upfront. Otherwise collect a 50% reservation deposit and set the remaining balance due 48 hours before service. Notify the customer in writing before canceling for nonpayment.
+2. Record the time a rescheduling request arrives. Offer one complimentary change with at least 48 hours’ notice, subject to availability. Review late changes as potential cancellations and apply the 15-minute grace period where appropriate.
+3. For a customer cancellation or no-show, record allowable deposit retention, separately agreed preparation actually completed and payment attributable to unperformed services. Refund remaining payments for unperformed services without charging twice. Apply the same limits to short-notice full payment. Review extenuating circumstances and outages individually. For entirely undelivered services canceled by Digital Bloom, offer the customer a full refund or complimentary rescheduling.
+4. Log written requests at support@thedigitalbloom.co and acknowledge within one business day. Record the decision and calculation. Initiate approved refunds in Stripe to the original method within five business days or sooner if legally required, with no processing fee. Record the Stripe refund reference and send the decision to the customer.
+
+Use the [manual email templates](CUSTOMER_EMAIL_TEMPLATES.md). Reminders, closure and refunds are manual, and no messages are sent by this repository.
+
+
+## Pre-payment disclosure and fulfillment record
+
+Once legally cleared, show this notice before payment next to both website purchase actions and in the direct Stripe checkout and invoice payment paths:
+
+> Required website information must be submitted within 30 calendar days of purchase. Incomplete orders will be closed and become non-refundable, subject to applicable law. [View our Refund & Cancellation Policy](https://thedigitalbloom.co/terms/#website-health-check-refund-cancellation-policy).
+
+Record the disclosure version with the purchase. Repeat the notice and exact due date in the confirmation and manual reminders. Review exceptions before closing an order or applying any refund restriction.

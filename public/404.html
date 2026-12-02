@@ -1,18 +1,24 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Digital Bloom</title>
-    <script>
-      const path = window.location.pathname.replace(/\/$/, '') || '/'
-      const routes = ['/privacy', '/terms', '/contact', '/services', '/services/website-design-development', '/services/virtual-meeting-webinar-support', '/services/creator-streamer-support', '/services/senior-digital-safety-academy']
-      if (routes.includes(path)) {
-        const route = `${path}${window.location.search}${window.location.hash}`
-        window.location.replace(`/?route=${encodeURIComponent(route)}`)
-      }
-    </script>
-  </head>
-  <body>
-    <p>Page not found. <a href="/">Return to Digital Bloom</a>.</p>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found | Digital Bloom</title>
+  <link rel="icon" href="/favicon.svg" />
+  <style>
+    body { margin: 0; padding: clamp(1rem, 8vw, 6rem); background: #0b0b0d; color: #faf3ef; font: 1.125rem/1.6 system-ui, sans-serif; }
+    h1 { font-family: Georgia, serif; }
+    a { color: #ff9fbe; display: inline-block; padding-block: .4rem; }
+    a:focus-visible { outline: 2px solid #ff9fbe; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Digital Bloom</p>
+    <h1>Page not found</h1>
+    <p>The address may have changed. Return to the homepage to find your way.</p>
+    <a href="/">Return to Digital Bloom</a>
+  </main>
+</body>
 </html>

@@ -7,5 +7,10 @@ export default defineConfig({
     command: 'npm run dev -- --host 127.0.0.1 --port 5181 --strictPort',
     url: 'http://127.0.0.1:5181',
     reuseExistingServer: false,
+    env: {
+      VITE_FORMSPREE_ENDPOINT: 'https://formspree.io/f/mockinquiry',
+      VITE_COMMUNITY_SIGNUP_ENDPOINT: 'https://formspree.io/f/mockcommunity',
+      VITE_SKINSENSE_SIGNUP_ENDPOINT: 'https://formspree.io/f/mockskinsense',
+    },
   },
 })

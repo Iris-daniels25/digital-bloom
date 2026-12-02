@@ -10,7 +10,7 @@ export async function submitInquiry(data, endpoint = import.meta.env?.VITE_FORMS
       signal: AbortSignal.timeout(30000),
     })
     const result = await response.json().catch(() => null)
-    if (!response.ok || result?.ok === false || result?.errors?.length) {
+    if (!response.ok || result?.ok !== true || result?.errors?.length) {
       const messages = Array.isArray(result?.errors)
         ? result.errors.map(error => error.message).filter(message => typeof message === 'string').join(' ')
         : ''

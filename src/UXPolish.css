@@ -111,14 +111,26 @@
 .site-header.is-scrolled .button-primary,
 .lotus-home .button-primary,
 .services-page .button-primary,
-.contact-page .button-primary {
+.contact-page .button-primary,
+.skinsense-waitlist-page .button-primary {
   color: #fff;
   background: linear-gradient(120deg, #d51f63, #bf174e);
 }
 .site-header .button-primary:hover,
 .lotus-home .button-primary:hover,
 .services-page .button-primary:hover,
-.contact-page .button-primary:hover { background: #b5174e; }
+.contact-page .button-primary:hover,
+.skinsense-waitlist-page .button-primary:hover { background: #b5174e; }
 @media (max-width: 1200px) {
   .site-header .mobile-menu-cta { background: #d51f63; }
+}
+
+
+.legal-page a,
+.skinsense-waitlist-page a { color: #ffb3cf; overflow-wrap: anywhere; }
+.legal-page a:focus-visible,
+.skinsense-waitlist-page a:focus-visible { outline: 3px solid #ffb3cf; outline-offset: 4px; }
+@media (max-width: 1200px) {
+  .site-header .mobile-menu { transition: none; }
+  .site-header .mobile-menu:not(.is-open) { display: none; }
 }

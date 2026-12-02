@@ -17,7 +17,7 @@ export default function ServiceInquiry({ service: pageService }) {
   const initialService = serviceOptions.some(([value]) => value === requestedService) ? requestedService : 'general-inquiry'
   const category = initialService === 'website-health-check' ? serviceCatalog[0].slug : initialService
   const index = serviceCatalog.findIndex(({ slug }) => slug === category)
-  const packageContext = index >= 0 && (categoryPackages[index].some(([name]) => name === requestedPackage) || (index === 3 && requestedPackage === 'Interest list')) ? requestedPackage : ''
+  const packageContext = index >= 0 && (categoryPackages[index].some(([name]) => name === requestedPackage)) ? requestedPackage : ''
   const [selectedService, setSelectedService] = useState(packageContext === 'Website Health Check' ? 'website-health-check' : initialService)
   const [contactMethod, setContactMethod] = useState('Email')
   const [errors, setErrors] = useState({})
@@ -38,7 +38,7 @@ export default function ServiceInquiry({ service: pageService }) {
     if (!serviceOptions.some(([value]) => value === values.service)) nextErrors.service = 'Choose a service.'
     if (!values.details) nextErrors.details = 'Tell us a little about what you need.'
     if (!['Email', 'Phone'].includes(values.contactMethod)) nextErrors.contactMethod = 'Choose how you would like us to contact you.'
-    if (values.contactMethod === 'Phone' && (!values.phone || !/^[+\d\s().-]{7,50}$/.test(values.phone))) nextErrors.phone = 'Enter a phone number including your area or country code.'
+    if (values.contactMethod === 'Phone' && (!values.phone || !/^\+?[\d .()-]+$/.test(values.phone) || !/^\d{7,15}$/.test(values.phone.replace(/\D/g, '')))) nextErrors.phone = 'Enter a phone number including your area or country code.'
     setErrors(nextErrors)
     setStatus('idle')
     if (Object.keys(nextErrors).length) {
@@ -70,7 +70,6 @@ export default function ServiceInquiry({ service: pageService }) {
     setErrors(current => {
       const remaining = { ...current }
       delete remaining[name]
-      delete remaining.form
       return remaining
     })
   }
@@ -84,7 +83,7 @@ export default function ServiceInquiry({ service: pageService }) {
     <section id="inquiry" className="service-block inquiry-section shared-inquiry" aria-labelledby="inquiry-title">
       <p className="inquiry-eyebrow">LET’S TALK</p>
       <h2 id="inquiry-title">Tell us what you have in mind.</h2>
-      <p id="inquiry-instructions">Send us your inquiry and we’ll follow up using your preferred contact method.</p>
+      <p id="inquiry-instructions">We’ll respond within one business day using your preferred contact method. We ask for your email so we can send written details about your inquiry.</p>
       <p className="inquiry-required-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
       {showContext && <p className="inquiry-package-context">Selected package: <strong>{packageContext}</strong></p>}
       <form className="inquiry-form" onSubmit={submit} aria-busy={status === 'submitting'} onChange={clearFeedback} noValidate aria-describedby="inquiry-instructions inquiry-privacy">
@@ -118,13 +117,13 @@ export default function ServiceInquiry({ service: pageService }) {
         {contactMethod === 'Phone' && <label htmlFor="inquiry-phone">Phone number <span aria-hidden="true">*</span>
           <input id="inquiry-phone" name="phone" type="tel" autoComplete="tel" required maxLength={50} {...errorProps('phone')} />{feedback('phone')}
         </label>}
-        <p className="inquiry-privacy inquiry-full" id="inquiry-privacy">Share only what we need to discuss your project. Please leave out passwords, payment information, and sensitive personal details. Submitting an inquiry does not sign you up for community updates. <a href="/privacy">Privacy Policy</a>.</p>
+        <p className="inquiry-privacy inquiry-full" id="inquiry-privacy">Share only what we need to discuss your project. Please leave out passwords, payment information, and sensitive personal details. Submitting an inquiry does not sign you up for community updates. <a href="/privacy/">Privacy Policy</a>.</p>
         <button className="button button-primary" type="submit" disabled={status === 'submitting' || status === 'success'}>{status === 'submitting' ? 'Sending…' : status === 'success' ? 'Inquiry Sent' : 'Send Inquiry'} <span aria-hidden="true">→</span></button>
         <div className="inquiry-full" role="status" aria-live="polite">
           {status === 'submitting' && <p>Sending your inquiry…</p>}
           {status === 'success' && <div className="inquiry-draft" tabIndex={-1} ref={statusRef}>
             <h3>Thank you! Your inquiry has been sent.</h3>
-            <p>We’ll follow up using your preferred contact method. An inquiry does not confirm a booking or an interest-list subscription.</p>
+            <p>We’ll respond within one business day using your preferred contact method. We confirm quotes and bookings separately.</p>
           </div>}
         </div>
       </form>

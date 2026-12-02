@@ -31,14 +31,13 @@ export default function ServiceDetailHero({ service }) {
           <h1>{presentation.headline}</h1>
           {presentation.tagline && <p className="detail-tagline">{presentation.tagline}</p>}
           <p className="service-lead">
-            {academy ? 'Practical, friendly classes to help older adults navigate technology safely and confidently.' : service.intro}
+            {academy ? 'Smartphone safety workshops for older adults, caregivers, and community organizations.' : service.intro}
           </p>
           <div className="button-row">
             <a className="button button-primary" href={inquiryHref(service.slug)}>
-              {academy ? 'Request a Workshop' : 'Start a Service Inquiry'} <span aria-hidden="true">→</span>
+              {academy ? 'Request a Workshop' : 'Request Assistance'} <span aria-hidden="true">→</span>
             </a>
             <a className="detail-secondary-link" href="#service-packages">{academy ? 'Learning options & pricing' : 'Explore packages'} <span aria-hidden="true">↓</span></a>
-            {academy && <a className="detail-secondary-link" href={inquiryHref(service.slug, 'Interest list')}>Join Interest List <span aria-hidden="true">→</span></a>}
           </div>
         </div>
         <div className="detail-hero-visual">
