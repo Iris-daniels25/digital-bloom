@@ -16,9 +16,8 @@
 .health-check-purchase .health-check-purchase-disclosure,
 .service-detail .package-card .health-check-purchase .health-check-purchase-disclosure {
   margin: .5rem 0 0;
-  padding: .5rem .625rem;
-  color: #e0cfd9;
-  background: #140f17;
+  padding: .5rem 0;
+  color: #e7dce2;
   font-size: .875rem;
   line-height: 1.55;
 }
@@ -28,4 +27,5 @@
   text-underline-offset: .15em;
 }
 .health-check-purchase-disclosure a:focus-visible { outline: 2px solid #ffb3cf; outline-offset: 3px; }
+.health-check-checkout-note { margin: .25rem 0 0; color: #d7cbd2; font-size: .8rem; line-height: 1.5; }
 #website-health-check-refund-cancellation-policy { scroll-margin-top: 7rem; }

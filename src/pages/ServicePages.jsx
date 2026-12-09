@@ -1,9 +1,10 @@
 import { scheduledServiceTerms } from './servicePolicies'
-import { healthCheckIntakePath } from '../config/routes'
-import { healthCheckCreditTerms, healthCheckIntakeDeadline, healthCheckRefundPolicyHref, healthCheckRefundTerms } from './healthCheckTerms'
-import { healthCheckCheckoutUrl, scheduledPackages } from '../config/paymentLinks'
+import { healthCheckRefundTerms } from './healthCheckTerms'
+import { scheduledPackages } from '../config/paymentLinks'
 import ServiceInquiry from '../components/ServiceInquiry'
-import PackagePayment, { HealthCheckPurchase } from '../components/PackagePayment'
+import PackagePayment from '../components/PackagePayment'
+import HealthCheckFeature from '../components/HealthCheckFeature'
+import WorkbookFeature from '../components/WorkbookFeature'
 import {
   creatorExtras,
   inquiryHref,
@@ -33,25 +34,37 @@ function ServiceImage({ service, eager = false }) {
   )
 }
 
-export function AcademyFeature({ overview = false }) {
+export function AcademyFeature({ overview = false, home = false }) {
   return (
-    <aside className={`academy-feature${overview ? ' academy-feature-banner' : ''}`}>
+    <section className={`academy-feature${overview ? ' academy-feature-banner' : ''}${home ? ' academy-home-feature' : ''}`} aria-labelledby={home ? 'home-academy-title' : undefined}>
       <div className="academy-feature-copy">
       <p className="service-eyebrow">Senior Digital Safety Academy</p>
-      <h2>{overview ? <>Stay Safe. Stay Connected.<br />Stay Confident.</> : 'Stay Safe on Your Smartphone'}</h2>
-      {!overview && <p>Technology Made Simple. Safety Made Essential.</p>}
+      <h2 id={home ? 'home-academy-title' : undefined}>{overview || home ? <>Stay Safe. Stay Connected.<br />Stay Confident.</> : 'Stay Safe on Your Smartphone'}</h2>
       <p>
-        {overview ? 'Practical, friendly classes to help older adults navigate technology safely.' : 'Practical smartphone safety and everyday digital confidence, one clear step at a time.'}
+        {overview
+          ? 'Practical, friendly classes to help older adults navigate technology safely.'
+          : home
+            ? 'The Stay Safe on Your Smartphone workshop makes everyday digital safety approachable, with accessible education for older adults.'
+            : 'Practical smartphone safety and everyday digital confidence, one clear step at a time.'}
       </p>
-      <a
-        className="button button-primary"
-        href="/services/senior-digital-safety-academy/"
-      >
-        Explore the Academy <span aria-hidden="true">→</span>
-      </a>
+      {home && (
+        <ul className="academy-topic-list">
+          <li>Scam recognition and prevention</li>
+          <li>Smartphone safety and online privacy</li>
+          <li>Password and account protection</li>
+          <li>AI awareness</li>
+          <li>STOP. VERIFY. PROTECT.</li>
+        </ul>
+      )}
+      <div className="academy-feature-actions">
+        <a className="button button-primary" href="/services/senior-digital-safety-academy/">
+          Explore the Academy <span aria-hidden="true">→</span>
+        </a>
+        {home && <a className="button academy-request-button" href={inquiryHref(serviceCatalog[3].slug, 'Community organization workshop')}>Request a Workshop <span aria-hidden="true">→</span></a>}
+      </div>
       </div>
       {overview ? <img className="academy-banner-photo" src={seniorsImage} alt="Older adults learning together around a laptop with a friendly instructor" width="1440" height="810" loading="lazy" /> : <ServiceImage service={serviceCatalog[3]} />}
-    </aside>
+    </section>
   )
 }
 export function ServiceCards() {
@@ -117,79 +130,11 @@ function FAQ({ items }) {
     </section>
   )
 }
-function HealthPromotion() {
-  return (
-    <section
-      id="website-health-check"
-      className="health-promotion service-block"
-    >
-      <p className="service-eyebrow">Website Health Check · $49 flat rate</p>
-      <h2>Apply your $49 audit fee to a qualifying website project.</h2>
-      <p className="service-lead">
-        The Website Health Check costs $49 USD before applicable taxes. We email your assessment and recommendations within 2–3 business days after we verify payment in Stripe and receive all required information. Repairs and implementation are separate.
-      </p>
-      <List
-        items={[
-          '$49 flat-rate website audit',
-          'Review of up to five existing website pages',
-          'Broken links and contact form checks',
-          'Mobile usability review',
-          'Basic SEO and performance review',
-          'Design and navigation recommendations',
-          'Short written findings report',
-        ]}
-      />
-      <p className="credit-explanation">
-        Book a qualifying website service of $199 or more within 30 days of
-        receiving your audit, and we'll credit your full $49 audit fee toward
-        the project.
-      </p>
-      <div className="credit-example" aria-label="Audit credit example">
-        <h3>Example: Bloom Business</h3>
-        <dl>
-          <div>
-            <dt>Website package</dt>
-            <dd>$699</dd>
-          </div>
-          <div>
-            <dt>Audit credit</dt>
-            <dd>−$49</dd>
-          </div>
-          <div>
-            <dt>Remaining project cost</dt>
-            <dd>$650</dd>
-          </div>
-          <div>
-            <dt>Total paid including audit</dt>
-            <dd>$699</dd>
-          </div>
-        </dl>
-      </div>
-      <h3>Audit credit terms</h3>
-      <List
-        items={[
-          ...healthCheckCreditTerms,
-          'The credit is applied once to the final project price. The audit payment is included in the example total, not charged again.',
-        ]}
-      />
-      {healthCheckCheckoutUrl ? (
-        <HealthCheckPurchase />
-      ) : (
-        <>
-          <p>{healthCheckIntakeDeadline} View our <a className="text-link" href={healthCheckRefundPolicyHref}>Refund &amp; Cancellation Policy</a>.</p>
-          <a className="button button-primary" href={inquiryHref(serviceCatalog[0].slug, 'Website Health Check')}>
-            Ask about the $49 Website Health Check <span aria-hidden="true">→</span>
-          </a>
-        </>
-      )}
-      <p className="service-note">Already paid? <a className="text-link" href={`${healthCheckIntakePath}/`}>Complete the Website Health Check intake</a>.</p>
-    </section>
-  )
-}
 function Website() {
   const category = serviceCatalog[0].slug
   return (
     <>
+      <HealthCheckFeature variant="detail" />
       <section className="service-block">
         <h2>A website that fits your next step</h2>
         <p>
@@ -213,10 +158,9 @@ function Website() {
         items={packages.custom}
         category={category}
       />
-      <HealthPromotion />
       <PackageGroup
         title="Repairs, Redesigns & Maintenance"
-        items={packages.repairs}
+        items={packages.repairs.filter(([name]) => name !== 'Website Health Check')}
         category={category}
       />
       <section className="service-block">
@@ -400,6 +344,7 @@ function Academy() {
           Stay Safe on Your Smartphone introduces smartphone safety, scams,
           fake messages that try to steal information, AI-generated scams, passwords, privacy, and using a second step to sign in.
         </p>
+        <p>Workshops are designed for older adults and can be requested by libraries, churches, senior centers, and community organizations.</p>
         <h3>Coming soon: classes and course series</h3>
         <ol className="service-list">
           <li>Smartphone Safety Essentials</li>
@@ -411,6 +356,7 @@ function Academy() {
           Individual 90-minute class: $49 USD per person. Four-course series: $149 USD per person. Dates and enrollment are not open yet.
         </p>
       </section>
+      <WorkbookFeature variant="academy" />
       <PackageGroup
         title="Learning options & pricing"
         items={packages.academy.slice(2)}
@@ -470,11 +416,9 @@ export default function ServicePages({ slug }) {
         )}
         {!service ? (
           <>
+            <HealthCheckFeature variant="overview" />
             <ServiceCards />
             <AcademyFeature overview />
-            <a className="health-highlight overview-health" href="/services/website-design-development/#website-health-check">
-              <strong>$49 Website Health Check</strong> — Apply your audit fee to a qualifying website project. <span aria-hidden="true">→</span>
-            </a>
           </>
         ) : academy ? (
           <Academy />

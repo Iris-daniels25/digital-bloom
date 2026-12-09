@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import lotusImage from '../assets/lotusflowerdb.jpeg'
 import { submitInquiry } from '../components/submitInquiry'
-import { healthCheckCreditTerms, healthCheckIntakeDisclosure, healthCheckRefundPolicyHref } from './healthCheckTerms'
+import { healthCheckCreditTerms } from './healthCheckTerms'
+import { HealthCheckRefundDisclosure } from '../components/PackagePayment'
 import '../components/ServiceInquiry.css'
 import './ContactPage.css'
 import './HealthCheckIntake.css'
@@ -114,7 +115,8 @@ export default function HealthCheckIntake() {
         <div className="contact-layout">
           <section className="shared-inquiry" aria-labelledby="intake-heading">
             <h2 id="intake-heading">Your website and payment reference</h2>
-            <p>{healthCheckIntakeDisclosure} If you have trouble submitting, <a href="mailto:support@thedigitalbloom.co">email support</a>. <a href={healthCheckRefundPolicyHref}>Refund &amp; Cancellation Policy</a>.</p>
+            <HealthCheckRefundDisclosure className="intake-health-check-disclosure" />
+            <p>If you have trouble submitting, <a href="mailto:support@thedigitalbloom.co">email support</a>.</p>
             <p id="intake-privacy">We use these details to match your purchase in Stripe and prepare and email your report. Formspree receives this form. Never send passwords, login credentials, card numbers, or security codes. Read our <a href="/privacy/">Privacy Policy</a>.</p>
             <div role="status" aria-live="polite">
               {status === 'sending' && <p>Sending your Website Health Check details…</p>}

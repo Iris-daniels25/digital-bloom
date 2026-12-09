@@ -1,0 +1,129 @@
+.health-check-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  width: min(1200px, 90vw);
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid #78374f;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(255, 40, 116, .1), transparent 44%),
+    linear-gradient(135deg, #171116, #101114 68%);
+  color: #f4f4f2;
+  scroll-margin-top: 6rem;
+}
+.health-check-feature .service-eyebrow {
+  margin: 0 0 .85rem;
+  color: #ff8ab5;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.health-check-feature h2 {
+  max-width: 16ch;
+  margin: 0 0 1rem;
+  color: #f4f4f2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.15rem, 4.5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+}
+.health-check-feature-intro {
+  max-width: 52ch;
+  color: #ded8dd;
+  font-size: 1.05rem;
+}
+.health-check-feature-price {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 1.35rem 0 1rem;
+}
+.health-check-feature-price strong {
+  color: #ff8ab5;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1;
+}
+.health-check-feature-price span { color: #e7dce2; }
+.health-check-feature .health-check-purchase .button {
+  min-height: 50px;
+  font-size: .9rem;
+}
+.health-check-question-link,
+.health-check-intake-link {
+  margin: .85rem 0 0;
+  color: #e7dce2;
+  font-size: .9rem;
+}
+.health-check-question-link a,
+.health-check-intake-link a,
+.health-check-feature-details a {
+  color: #ffb3cf;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.health-check-checkout-detail {
+  margin: .85rem 0 0;
+  color: #d7cbd2;
+  font-size: .85rem;
+}
+.health-check-feature-details {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #3c3038;
+  border-radius: 8px;
+  background: rgba(8, 9, 11, .65);
+}
+.health-check-feature-details h3 {
+  margin: 0 0 1rem;
+  color: #f4f4f2;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+}
+.health-check-deliverables,
+.health-check-credit-terms ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #e7dce2;
+}
+.health-check-deliverables li,
+.health-check-credit-terms li { padding: .3rem 0; }
+.health-check-deliverables li::marker { color: #ff65a0; }
+.health-check-turnaround {
+  margin: 1rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid #3c3038;
+  color: #fff;
+  font-weight: 650;
+}
+.health-check-credit {
+  margin: 0 0 1rem;
+  color: #e7dce2;
+}
+.health-check-credit-terms summary {
+  color: #ffb3cf;
+  cursor: pointer;
+  font-weight: 650;
+}
+.health-check-credit-terms ul { margin-top: .75rem; }
+.health-check-details-link { display: inline-block; margin-top: 1.2rem; }
+.health-check-feature a:focus-visible,
+.health-check-feature summary:focus-visible {
+  outline: 3px solid #ffb3cf;
+  outline-offset: 4px;
+}
+.health-check-feature-detail { width: 100%; margin: 1rem 0 3rem; }
+.health-check-feature-overview { width: 100%; margin: 1rem 0 3rem; }
+.health-check-feature-home { margin-top: 3rem; }
+@media (max-width: 850px) {
+  .health-check-feature { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+@media (max-width: 520px) {
+  .health-check-feature { width: 92vw; padding: 1.2rem; }
+  .health-check-feature h2 { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .health-check-feature .health-check-purchase .button { width: 100%; }
+  .health-check-feature-price { flex-wrap: wrap; }
+}

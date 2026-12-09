@@ -22,7 +22,12 @@ export default function ComingSoon() {
     submitting.current = true
     setStatus('sending')
     try {
-      await submitSignup(form, 'community', 'Digital Bloom Pre-Launch')
+      await submitSignup(form, {
+        list: 'community',
+        formType: 'coming-soon-signup',
+        source: 'Coming Soon Signup',
+        consentType: 'digital-bloom-launch-updates',
+      })
       setStatus('sent')
       form.reset()
     } catch {

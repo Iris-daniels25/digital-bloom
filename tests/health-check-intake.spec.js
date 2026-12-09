@@ -85,5 +85,5 @@ test('rejects unsafe website inputs and preserves entries after unacknowledged a
   await expect(page.getByRole('status')).toContainText('We received your intake')
   expect(calls).toBe(3)
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: /Something new is blooming/ })).toBeVisible()
+  await expect(page.locator('.lotus-hero h1')).toHaveText('Technology made simple.Confidence made possible.')
 })
