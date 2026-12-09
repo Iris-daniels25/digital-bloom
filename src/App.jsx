@@ -1,10 +1,18 @@
 import { healthCheckCreditTerms, healthCheckRefundPolicyId, healthCheckRefundTerms } from './pages/healthCheckTerms'
 import { refundProcedures, scheduledServiceTerms } from './pages/servicePolicies'
+import {
+  workbookLicenseId,
+  workbookOrganizationLicense,
+  workbookPersonalUseLicense,
+  workbookProducts,
+  workbookRefundPolicyId,
+} from './config/paymentLinks'
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import ServicePages from './pages/ServicePages'
+import ServicePages, { AcademyFeature } from './pages/ServicePages'
 import ContactPage from './pages/ContactPage'
-import ServiceIcon from './components/ServiceIcon'
+import HealthCheckFeature from './components/HealthCheckFeature'
+import WorkbookFeature from './components/WorkbookFeature'
 import lotusImage from './assets/lotusflowerdb.jpeg'
 import beautyConsultationImage from './assets/Pink Lotus Beauty Studio Consultation.webp'
 import './LotusPages.css'
@@ -36,10 +44,18 @@ const privacySections = [
 ]
 
 const termsSections = [
-  ['About Digital Bloom', ['Digital Bloom is a technology education and solutions company that helps beauty professionals and small businesses build digital confidence, simplify operations, and grow through practical technology.', 'Digital Bloom may offer educational resources, digital products, consultations, technology services, workshops, business tools, and experimental technology products.']],
+  ['About Digital Bloom', ['Digital Bloom is a technology education and solutions company offering professional website services and practical digital safety education for businesses and individuals.', 'Digital Bloom may offer educational resources, digital products, consultations, technology services, workshops, business tools, and experimental technology products.']],
   ['Educational Information', ['Digital Bloom provides practical technology education and business resources.', 'Information provided through the website, guides, workshops, consultations, and other materials is intended for general educational and informational purposes.', 'Results will vary depending on your business, tools, implementation, decisions, and circumstances.', 'Digital Bloom does not guarantee specific business, financial, marketing, technology, or revenue results.']],
   ['SkinSense', ['SkinSense is an emerging Digital Bloom beauty-technology project.', 'SkinSense content, demonstrations, prototypes, personalized insights, or future product features are intended for educational and informational purposes and should not be treated as medical advice, diagnosis, or treatment.', 'SkinSense is not a substitute for care from a dermatologist, physician, or other qualified healthcare professional.', 'SkinSense features may change during development, testing, and future releases.', 'Participation in a waitlist, test, or early-access program does not guarantee continued access or commercial availability.']],
   ['Digital Products', ['Digital Bloom may sell or provide downloadable resources, worksheets, guides, templates, or other digital materials.', 'Unless otherwise stated, digital products are licensed for your personal or internal business use.', 'You may not reproduce, resell, distribute, sublicense, publish, or commercially redistribute Digital Bloom materials without written permission.']],
+  ['Digital Confidence Workbook Personal-Use License', [workbookPersonalUseLicense, workbookOrganizationLicense], workbookLicenseId],
+  ['Digital Confidence Workbook Refund & Cancellation Policy', [
+    'Digital Edition preorder',
+    workbookProducts[0].refundTerms,
+    'Physical Edition preorder',
+    workbookProducts[1].refundTerms,
+    ...refundProcedures,
+  ], workbookRefundPolicyId],
   ['Scheduled Services', scheduledServiceTerms],
   ['Website Health Check Refund & Cancellation Policy', healthCheckRefundTerms, healthCheckRefundPolicyId],
   ['Website Health Check Project Credit', healthCheckCreditTerms],
@@ -59,9 +75,8 @@ const termsSections = [
 
 const navLinks = [
   { href: '/#top', label: 'Home' },
-  { href: '/services/', label: 'Explore Services' },
+  { href: '/services/', label: 'Services' },
   { href: '/services/senior-digital-safety-academy/', label: 'Senior Digital Safety Academy' },
-  { href: '/skinsense/', label: 'SkinSense' },
   { href: '/#beauty', label: 'For Beauty Pros' },
 ]
 
@@ -80,7 +95,12 @@ function SkinSenseWaitlistPage() {
     setIsSubmitting(true)
 
     try {
-      await submitSignup(form, 'skinsense', 'Digital Bloom Website')
+      await submitSignup(form, {
+        list: 'skinsense',
+        formType: 'skinsense-waitlist',
+        source: 'SkinSense Waitlist',
+        consentType: 'skinsense-product-updates',
+      })
       setIsSubmitted(true)
       form.reset()
     } catch {
@@ -154,8 +174,8 @@ export function LegalPage({ type, prelaunch }) {
   const sections = isPrivacy ? privacySections : termsSections
 
   useEffect(() => {
-    if (!isPrivacy && window.location.hash === `#${healthCheckRefundPolicyId}`) {
-      document.getElementById(healthCheckRefundPolicyId)?.scrollIntoView()
+    if (!isPrivacy && window.location.hash) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
     }
   }, [isPrivacy])
 
@@ -307,7 +327,12 @@ function App() {
     setCommunitySubmitError('')
     setIsCommunitySubmitting(true)
     try {
-      await submitSignup(form, 'community', 'Digital Bloom Website')
+      await submitSignup(form, {
+        list: 'community',
+        formType: 'homepage-community-signup',
+        source: 'Homepage Community Signup',
+        consentType: 'digital-bloom-community-updates',
+      })
       setIsCommunitySubmitted(true)
       form.reset()
     } catch {
@@ -361,32 +386,48 @@ function App() {
           <section id="top" className="hero lotus-hero" data-animate>
             <div className="hero-content">
               <p className="lotus-eyebrow">DIGITAL BLOOM</p>
-              <h1>Technology <br />Should Help <br />You <span className="bloom-word">Bloom.</span></h1>
-              <p className="hero-copy">Get help building a website, running an online event, moderating a livestream, or staying safe online.</p>
-              <p className="lotus-body">Support for businesses, creators, and anyone who wants to feel more confident online.</p>
+              <h1>Helping people and businesses thrive in a digital world.</h1>
+              <p className="hero-copy">Professional website services and practical digital safety education to help businesses and individuals navigate technology with confidence.</p>
+              <p className="lotus-body">From a clearer, more effective website to safer everyday technology habits, Digital Bloom offers practical help at every step.</p>
               <div className="button-row">
-                <a className="button button-primary" href="/services/">Explore Services <span aria-hidden="true">→</span></a>
-                <a className="button lotus-button-outline" href="/contact/#inquiry">Request Assistance <span aria-hidden="true">→</span></a>
+                <a className="button button-primary" href="#website-health-check">Explore the $49 Website Health Check <span aria-hidden="true">↓</span></a>
+                <a className="button lotus-button-outline" href="/services/senior-digital-safety-academy/">Explore the Academy <span aria-hidden="true">→</span></a>
               </div>
             </div>
             <img className="home-lotus" src={lotusImage} alt="" width="600" height="600" fetchPriority="high" />
           </section>
-          <nav id="what-we-do" className="home-service-strip" aria-label="Explore Digital Bloom services">
-            {serviceCatalog.map((service, index) => (
-              <a href={`/services/${service.slug}/`} key={service.slug}>
-                <ServiceIcon index={index} />
-                <span>{service.title}</span>
-              </a>
-            ))}
-          </nav>
         </div>
+
+        <HealthCheckFeature variant="home" />
+        <AcademyFeature home />
+        <WorkbookFeature />
+
+        <Section id="professional-services" className="home-additional-services" title="More ways we can help" intro="Website design, live event support, and creator services are available to complement your next step.">
+          <div className="home-additional-grid">
+            {serviceCatalog.slice(0, 3).map((service, index) => (
+              <article className="home-additional-card" key={service.slug}>
+                <img src={service.image} alt={service.imageAlt} width={service.imageWidth} height={service.imageHeight} loading="lazy" decoding="async" />
+                <div>
+                  <h3>{service.title}</h3>
+                  <p>{[
+                    'Build a new site or improve the website you already have with design, development, repairs, and maintenance.',
+                    'Get practical technology coordination for virtual meetings, webinars, and online events.',
+                    'Keep live chat organized with moderation support for creators and streamers.',
+                  ][index]}</p>
+                  <a className="text-link" href={`/services/${service.slug}/`}>Explore this service <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <a className="home-services-link" href="/services/">Compare all services and packages <span aria-hidden="true">→</span></a>
+        </Section>
 
         <section id="beauty" className="section beauty-pros-section" data-animate>
           <div className="beauty-pros-copy">
             <div className="section-heading">
               <div>
                 <h2>For Beauty Pros</h2>
-                <p className="section-intro">From hairstylists and estheticians to nail techs, barbers, makeup and lash artists, Digital Bloom is designed around the way you actually work.</p>
+                <p className="section-intro">From hairstylists and estheticians to nail techs, barbers, makeup and lash artists, Digital Bloom offers practical technology support that respects the way you work.</p>
               </div>
             </div>
             <p>Our upcoming program focuses on practical systems, tools, and AI habits you can use immediately.</p>
@@ -402,6 +443,7 @@ function App() {
             <img className="skinsense-image" src={skinsenseImage} alt="SkinSense product showcase" width="1454" height="1082" loading="lazy" decoding="async" />
           </div>
           <div className="skinsense-copy">
+            <p className="service-eyebrow">In development · Not available to buy or use</p>
             <h2>SkinSense</h2>
             <p>SkinSense is a skincare technology project in development.</p>
             <a className="text-link" href="/skinsense/"> {signupAvailable('skinsense') ? 'Join the SkinSense waitlist' : 'Read about SkinSense'} <span aria-hidden="true">→</span></a>

@@ -9,8 +9,6 @@ export default defineConfig({
     reuseExistingServer: false,
     env: {
       VITE_FORMSPREE_ENDPOINT: 'https://formspree.io/f/mockinquiry',
-      VITE_COMMUNITY_SIGNUP_ENDPOINT: 'https://formspree.io/f/mockcommunity',
-      VITE_SKINSENSE_SIGNUP_ENDPOINT: 'https://formspree.io/f/mockskinsense',
     },
   },
 })

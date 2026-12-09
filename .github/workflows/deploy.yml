@@ -38,8 +38,6 @@ jobs:
       - name: Build site
         env:
           VITE_FORMSPREE_ENDPOINT: https://formspree.io/f/xjyywkkn
-          VITE_COMMUNITY_SIGNUP_ENDPOINT: ${{ vars.VITE_COMMUNITY_SIGNUP_ENDPOINT }}
-          VITE_SKINSENSE_SIGNUP_ENDPOINT: ${{ vars.VITE_SKINSENSE_SIGNUP_ENDPOINT }}
         run: npm run build
       - name: Verify generated pages
         run: node scripts/check-static-pages.js

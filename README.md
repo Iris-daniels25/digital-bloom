@@ -21,6 +21,6 @@ The React and Vite site uses custom CSS and GitHub Pages. It includes a service 
 
 The dark editorial design uses a near-black background, cream text, a pink accent, serif display headings, Instrument Sans body text, and a script accent in the wordmark. The original logo source is `src/assets/digital-bloom-logo.png`. The flower-mark favicon is `public/favicon.svg`.
 
-To enable inquiries in a development preview, copy the public `VITE_FORMSPREE_ENDPOINT` value from `.env.example` into `.env.development.local`, then restart Vite. The Pages workflow supplies the endpoint for production builds.
+To enable inquiries and signup forms in a development preview, copy the public `VITE_FORMSPREE_ENDPOINT` value from `.env.example` into `.env.development.local`, then restart Vite. The existing endpoint receives inquiry and signup submissions; `formType`, `source`, and `consentType` identify the signup and its consent scope. The Pages workflow supplies the same endpoint for production builds.
 
 For an authorized provider test, submit one clearly labeled test inquiry in the full development preview. Check the acknowledgment, all fields in Formspree, and the notification inbox. If a response is ambiguous, check the dashboard before retrying. See the owner decisions for setup and the workflow guide for manual follow-up.
