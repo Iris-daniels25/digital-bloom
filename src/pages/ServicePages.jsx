@@ -40,22 +40,22 @@ export function AcademyFeature({ overview = false, home = false }) {
       <div className="academy-feature-copy">
       <p className="service-eyebrow">Senior Digital Safety Academy</p>
       <h2 id={home ? 'home-academy-title' : undefined}>{overview || home ? <>Stay Safe. Stay Connected.<br />Stay Confident.</> : 'Stay Safe on Your Smartphone'}</h2>
-      {!overview && !home && <p>Technology Made Simple. Safety Made Essential.</p>}
       <p>
         {overview
           ? 'Practical, friendly classes to help older adults navigate technology safely.'
           : home
-            ? 'The Stay Safe on Your Smartphone workshop offers friendly, practical education for older adults building confidence with everyday technology.'
+            ? 'The Stay Safe on Your Smartphone workshop makes everyday digital safety approachable, with accessible education for older adults.'
             : 'Practical smartphone safety and everyday digital confidence, one clear step at a time.'}
       </p>
       {home && (
         <ul className="academy-topic-list">
-          <li>Recognize scams, fraudulent messages, and AI-generated threats.</li>
-          <li>Strengthen smartphone privacy, passwords, and account protection.</li>
-          <li>Practice safer everyday habits with STOP. VERIFY. PROTECT.</li>
+          <li>Scam recognition and prevention</li>
+          <li>Smartphone safety and online privacy</li>
+          <li>Password and account protection</li>
+          <li>AI awareness</li>
+          <li>STOP. VERIFY. PROTECT.</li>
         </ul>
       )}
-      {home && <p className="academy-home-audiences">Libraries, churches, senior centers, and community organizations are welcome to request workshop information.</p>}
       <div className="academy-feature-actions">
         <a className="button button-primary" href="/services/senior-digital-safety-academy/">
           Explore the Academy <span aria-hidden="true">→</span>

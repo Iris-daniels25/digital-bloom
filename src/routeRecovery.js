@@ -25,4 +25,7 @@ if (destination.pathname === '/' && destination.hash === '#skinsense-waitlist') 
   destination.pathname = '/skinsense/'
   destination.hash = ''
 }
+if (destination.pathname === '/' && destination.hash === '#beauty') {
+  destination.pathname = '/for-beauty-pros/'
+}
 if (destination.href !== window.location.href) window.history.replaceState({}, '', destination)

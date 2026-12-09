@@ -1,0 +1,134 @@
+.specialty-page {
+  min-height: 70vh;
+  padding: 7rem 0 4rem;
+  background: #08090b;
+}
+.specialty-container {
+  width: min(1200px, 90vw);
+  margin: 0 auto;
+}
+.specialty-page a:focus-visible,
+.specialty-page summary:focus-visible {
+  outline: 3px solid #ffb3cf;
+  outline-offset: 4px;
+}
+.specialty-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+  scroll-margin-top: 6rem;
+}
+.specialty-hero h1 {
+  max-width: 17ch;
+  margin: .4rem 0 1rem;
+  color: #f4f4f2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 4.7vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+.specialty-hero .service-lead { color: #e7dce2; }
+.specialty-hero > div > p:not(.service-eyebrow):not(.service-lead) { max-width: 58ch; color: #d9d6da; }
+.specialty-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.specialty-outline {
+  border: 1px solid #a72c57;
+  border-radius: 4px;
+  background: #0c0b0e;
+  color: #ffb3cf;
+}
+.beauty-pros-image-frame {
+  overflow: hidden;
+  border: 1px solid rgba(255, 101, 160, .35);
+  border-radius: 12px;
+  background: #160f15;
+}
+.beauty-pros-image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.specialty-content-section {
+  max-width: 78ch;
+  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2rem) 0;
+  border-top: 1px solid #36383d;
+  scroll-margin-top: 6rem;
+}
+.specialty-content-section h2,
+.workbook-faq-section h2,
+.specialty-skinsense h2 {
+  margin: 0 0 .8rem;
+  color: #f4f4f2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.specialty-content-section p,
+.specialty-skinsense p,
+.workbook-faq-section p {
+  color: #ded8dd;
+}
+.specialty-page .text-link,
+.specialty-contact a {
+  color: #ffb3cf;
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+.specialty-skinsense {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 0 0 3rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #3d3039;
+  background: #121114;
+}
+.specialty-skinsense img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.specialty-contact { padding-top: 1rem; color: #d9d6da; }
+.workbook-product-hero { display: block; padding-bottom: 1rem; }
+.workbook-product-hero > div { max-width: 75ch; }
+.workbook-product-hero h1 { max-width: 20ch; }
+.workbook-product-page .workbook-feature-product-page {
+  width: 100%;
+  margin: 1rem 0 4rem;
+}
+.workbook-benefits ul {
+  padding-left: 1.25rem;
+  color: #ded8dd;
+}
+.workbook-benefits li { padding: .25rem 0; }
+.workbook-benefits li::marker { color: #ff65a0; }
+.workbook-faq-section {
+  max-width: 82ch;
+  margin: 0 0 3rem;
+}
+.workbook-faq-section .service-faq {
+  padding: 1rem 0;
+  border-bottom-color: #36383d;
+}
+.workbook-faq-section summary { color: #fff3f8; }
+.workbook-license-section { max-width: 85ch; }
+.workbook-organization-section .button { margin-top: .25rem; }
+@media (max-width: 800px) {
+  .specialty-hero { grid-template-columns: minmax(0, 1fr); }
+  .specialty-hero .beauty-pros-image-frame { max-width: 680px; }
+  .specialty-skinsense { grid-template-columns: minmax(0, 1fr); }
+  .specialty-skinsense img { max-width: 480px; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .specialty-page { padding-top: 6rem; }
+  .specialty-container { width: 90vw; }
+  .specialty-actions { flex-direction: column; align-items: stretch; }
+  .specialty-actions .button { width: 100%; justify-content: center; }
+}

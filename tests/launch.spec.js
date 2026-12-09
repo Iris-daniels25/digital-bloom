@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { routes } from '../src/config/routes.js'
 import { isWorkbookPresaleReady, workbookProducts } from '../src/config/paymentLinks.js'
 import { packages } from '../src/pages/serviceData.js'
+import { COMING_SOON_ENABLED } from '../src/config/siteMode.js'
 
 function contrastRatios(text, backgrounds) {
   const luminance = (color) => {
@@ -33,6 +34,8 @@ test('routes, legacy bookmarks and invalid destinations', async ({ page }) => {
   await expect(page).toHaveURL(/\/skinsense\/\?preview=full$/)
   await page.goto('/?preview=full#shop')
   await expect(page).toHaveURL(/\/services\/\?preview=full$/)
+  await page.goto('/?preview=full#beauty')
+  await expect(page).toHaveURL(/\/for-beauty-pros\/\?preview=full#beauty$/)
   await page.goto('/?preview=full&route=%2Fcontact%2F%3Fservice%3Dwebsite-health-check%23inquiry')
   await expect(page.getByLabel('Service Interested In')).toHaveValue('website-health-check')
   await expect(page).toHaveURL(/#inquiry$/)
@@ -40,6 +43,104 @@ test('routes, legacy bookmarks and invalid destinations', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
   await page.goto('/privacy?preview=reset')
   await expect(page.getByRole('heading', { name: 'Privacy Policy' })).toBeVisible()
+})
+
+test('homepage positioning, pillars, audience content and navigation are concise', async ({ page }) => {
+  expect(COMING_SOON_ENABLED).toBe(true)
+  for (const width of [1440, 768]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/?preview=full')
+    const heroHeading = page.locator('.lotus-hero h1')
+    await expect(heroHeading).toHaveText('Technology made simple.Confidence made possible.')
+    const headlineHeights = await heroHeading.evaluate(element => {
+      const fontSize = Number.parseFloat(getComputedStyle(element).fontSize)
+      return [...element.querySelectorAll('span')].map(span => span.getBoundingClientRect().height / fontSize)
+    })
+    expect(headlineHeights.every(height => height < 1.3)).toBe(true)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/?preview=full')
+  await expect(page.locator('.lotus-eyebrow')).toHaveCount(0)
+  await expect(page.getByText('Helping people and businesses thrive in a digital world.')).toHaveCount(0)
+  await expect(page.getByText(/From a clearer, more effective website/)).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Explore Our Services' })).toHaveAttribute('href', '#what-we-do')
+  for (const [heading, linkName, href] of [
+    ['Build & Grow', 'Explore Website Services', '/services/website-design-development/'],
+    ['Connect & Support', 'Explore Virtual Support', '/services/virtual-meeting-webinar-support/'],
+    ['Learn & Protect', 'Explore the Academy', '/services/senior-digital-safety-academy/'],
+  ]) {
+    const pillar = page.locator('.home-pillar').filter({ has: page.getByRole('heading', { name: heading }) })
+    await expect(pillar.getByRole('link', { name: linkName })).toHaveAttribute('href', href)
+  }
+  await expect(page.locator('.home-pillar').getByRole('link', { name: 'Creator & Streamer Support' })).toHaveAttribute('href', '/services/creator-streamer-support/')
+  for (const title of ['Small Businesses & Entrepreneurs', 'Creators & Professionals', 'Individuals & Older Adults', 'Community Organizations']) {
+    await expect(page.getByRole('heading', { name: title })).toBeVisible()
+  }
+  await expect(page.getByRole('heading', { name: 'Technology should empower, not overwhelm.' })).toBeVisible()
+  const privacyLink = page.locator('.community-form').getByRole('link', { name: 'Privacy Policy' })
+  await expect(privacyLink).toBeVisible()
+  const privacyLinkColor = await privacyLink.evaluate(element => getComputedStyle(element).color)
+  expect(contrastRatios(privacyLinkColor, ['rgb(36, 38, 42)'])[0]).toBeGreaterThanOrEqual(4.5)
+  await expect(page.locator('#beauty')).toHaveCount(0)
+  await expect(page.locator('.skinsense-section')).toHaveCount(0)
+  const nav = page.getByRole('navigation', { name: 'Primary' })
+  await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'page')
+  await expect(nav.getByRole('link', { name: 'For Beauty Pros', exact: true })).not.toHaveAttribute('aria-current', 'page')
+  await page.goto('/for-beauty-pros/?preview=full')
+  await expect(page.getByRole('heading', { name: 'Technology support for the way you work.' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'For Beauty Pros' })).toHaveAttribute('aria-current', 'page')
+})
+
+test('new product pages render on direct load and refresh with preserved beauty and SkinSense paths', async ({ page }) => {
+  const pageErrors = []
+  page.on('pageerror', error => pageErrors.push(error.message))
+  await page.goto('/digital-confidence-workbook/?preview=full')
+  await expect(page.locator('.workbook-product-hero').getByRole('heading', { name: 'Digital Confidence Workbook', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'A practical resource to learn at your own pace.' })).toBeVisible()
+  for (const product of workbookProducts) {
+    await expect(page.locator(`a[href="${product.checkoutUrl}"]`)).toHaveCount(1)
+  }
+  await expect(page.locator('.workbook-product-card').first()).toContainText('January 15, 2027')
+  await expect(page.getByText(/Ships by February 1, 2027/)).toBeVisible()
+  await page.getByText('How do cancellations and refunds work?').click()
+  await expect(page.getByText(/A full refund is available before digital delivery or physical shipment/)).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.workbook-product-hero').getByRole('heading', { name: 'Digital Confidence Workbook', exact: true })).toBeVisible()
+
+  await page.goto('/for-beauty-pros/?preview=full')
+  await expect(page.getByRole('heading', { name: 'Product in development' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'SkinSense', exact: true })).toBeVisible()
+  await expect(page.getByText(/not currently available to purchase or use/)).toBeVisible()
+  await expect(page.getByRole('link', { name: /Take the Beauty \+ AI Survey/ })).toHaveAttribute('href', /docs\.google\.com\/forms/)
+  expect(await page.locator('.beauty-pros-image-frame img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0)
+  await page.getByRole('link', { name: /Explore SkinSense updates|Learn about SkinSense/ }).click()
+  await expect(page.getByRole('heading', { name: 'SkinSense is in development.' })).toBeVisible()
+  await expect(page.locator('.skinsense-waitlist-form, .skinsense-waitlist-success')).toHaveCount(1)
+  expect(pageErrors).toEqual([])
+})
+
+test('refined pages reflow without overflow or broken local images', async ({ page }) => {
+  const pageErrors = []
+  page.on('pageerror', error => pageErrors.push(error.message))
+  for (const path of ['/', '/digital-confidence-workbook/', '/for-beauty-pros/']) {
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: width < 600 ? 844 : 960 })
+      await page.goto(`${path}?preview=full`)
+      const state = await page.evaluate(async () => {
+        const images = [...document.images]
+        images.forEach(image => { image.loading = 'eager' })
+        await Promise.all(images.map(image => image.decode().catch(() => undefined)))
+        return {
+          viewport: document.documentElement.clientWidth,
+          document: document.documentElement.scrollWidth,
+          brokenImages: images.filter(image => !image.complete || image.naturalWidth === 0).length,
+        }
+      })
+      expect(state.document, `${path} at ${width}px`).toBeLessThanOrEqual(state.viewport)
+      expect(state.brokenImages, `${path} at ${width}px`).toBe(0)
+    }
+  }
+  expect(pageErrors).toEqual([])
 })
 
 test('package prices and payment gates', async ({ page }) => {
@@ -158,8 +259,15 @@ test('homepage and services feature direct Health Check checkout with required a
     const feature = page.locator('.health-check-feature')
     await expect(feature).toBeVisible()
     await expect(feature.getByRole('heading', { name: 'Is your website working for you?' })).toBeVisible()
-    await expect(feature.getByText('Review of up to five existing website pages')).toBeVisible()
-    await expect(feature.getByText('Delivery within 2–3 business days after payment verification and receipt of all required information.')).toBeVisible()
+    await expect(feature.getByText('Review of up to five website pages')).toBeVisible()
+    if (path.startsWith('/?')) {
+      await expect(feature.getByText('Delivered within 2–3 business days after payment verification and complete intake.')).toBeVisible()
+      await expect(feature.getByText('Your $49 could go toward your next website project.')).toBeVisible()
+      await expect(feature.getByRole('link', { name: 'View Assessment Details' })).toHaveAttribute('href', '/services/website-design-development/#website-health-check')
+      await expect(feature.getByRole('link', { name: 'Eligibility terms apply.' })).toHaveAttribute('href', '/terms/#website-health-check-project-credit')
+    } else {
+      await expect(feature.getByText('Delivery within 2–3 business days after payment verification and receipt of all required information.')).toBeVisible()
+    }
     const purchase = feature.getByRole('link', { name: 'Purchase Website Health Check — $49 (opens external Stripe checkout in a new tab)' })
     await expect(purchase).toHaveAttribute('href', 'https://buy.stripe.com/eVqfZg8rf6Xy8al1mb7AI00')
     await expect(purchase).toHaveAttribute('target', '_blank')
@@ -183,7 +291,7 @@ test('workbook presales require confirmed fulfillment dates', () => {
   expect(isWorkbookPresaleReady({ ...workbookProducts[1], physicalShippingDeadline: null })).toBe(false)
 })
 
-test('home and Academy feature the approved workbook mockup and responsive presale options', async ({ page }) => {
+test('home and Academy feature concise workbook presales with approved artwork and disclosures', async ({ page }) => {
   for (const path of ['/?preview=full', '/services/senior-digital-safety-academy/?preview=full']) {
     await page.goto(path)
     const feature = page.locator('.workbook-feature')
@@ -193,14 +301,17 @@ test('home and Academy feature the approved workbook mockup and responsive presa
     await expect(image).toHaveJSProperty('naturalWidth', 1122)
     await expect(image).toHaveJSProperty('naturalHeight', 1402)
     await expect(image).toHaveCSS('object-fit', 'contain')
+    await expect(feature.getByRole('link', { name: 'Learn More About the Workbook' })).toHaveAttribute('href', '/digital-confidence-workbook/')
     for (const product of workbookProducts) {
       const card = feature.locator(`#${product.id}-title`).locator('..')
-      await expect(card).toContainText(`${product.presalePrice.toFixed(2)} USD`)
-      await expect(card).toContainText(`Planned future retail price: $${product.plannedRetailPrice.toFixed(2)} USD (not a previous selling price)`)
+      const price = `$${product.presalePrice.toFixed(2)}`
+      await expect(card).toContainText(price)
       const purchase = card.locator('.workbook-purchase-button')
       await expect(purchase).toHaveAttribute('href', product.checkoutUrl)
       await expect(purchase).toHaveAttribute('target', '_blank')
-      await expect(card.getByRole('link', { name: new RegExp(`Preorder ${product.edition}`) })).toHaveCount(1)
+      const editionName = product.edition === 'Digital Edition' ? 'Digital' : 'Physical'
+      await expect(purchase).toContainText(`Preorder ${editionName} — ${price}`)
+      await expect(card.locator('.workbook-purchase-note')).toContainText(`Full refund available before ${product.edition === 'Digital Edition' ? 'digital delivery' : 'shipment'}`)
       const defaultContrast = await purchase.evaluate((element) => {
         const style = getComputedStyle(element)
         const backgrounds = [...style.backgroundImage.matchAll(/rgb\([^)]+\)/g)].map(([color]) => color)
@@ -216,45 +327,31 @@ test('home and Academy feature the approved workbook mockup and responsive presa
         return { text: style.color, backgrounds }
       })
       expect(contrastRatios(hoverContrast.text, hoverContrast.backgrounds).every((ratio) => ratio >= 4.5)).toBe(true)
-      await page.mouse.move(0, 0)
-      const disclosure = card.locator('.workbook-presale-disclosure')
-      await expect(disclosure).toContainText('This is a preorder. Payment is collected at checkout.')
-      const disclosureStyles = await disclosure.evaluate((element) => {
-        const style = getComputedStyle(element)
-        const link = getComputedStyle(element.querySelector('a'))
-        return {
-          fontSize: Number.parseFloat(style.fontSize),
-          text: style.color,
-          background: style.backgroundColor,
-          link: link.color,
-        }
-      })
-      expect(disclosureStyles.fontSize).toBeGreaterThanOrEqual(13)
-      expect(contrastRatios(disclosureStyles.text, [disclosureStyles.background])[0]).toBeGreaterThanOrEqual(4.5)
-      expect(contrastRatios(disclosureStyles.link, [disclosureStyles.background])[0]).toBeGreaterThanOrEqual(4.5)
-      await expect(disclosure.getByRole('link', { name: 'Refund & Cancellation Policy' })).toHaveAttribute('href', '/terms/#digital-confidence-workbook-refund-cancellation-policy')
-      await expect(disclosure.getByRole('link', { name: 'support@thedigitalbloom.co' })).toHaveAttribute('href', 'mailto:support@thedigitalbloom.co')
     }
+    const sharedDisclosure = feature.locator('.workbook-shared-disclosure')
+    const sharedStyles = await sharedDisclosure.evaluate((element) => {
+      const style = getComputedStyle(element)
+      const link = getComputedStyle(element.querySelector('a'))
+      return { fontSize: Number.parseFloat(style.fontSize), text: style.color, link: link.color }
+    })
+    expect(sharedStyles.fontSize).toBeGreaterThanOrEqual(13)
+    expect(contrastRatios(sharedStyles.text, ['rgb(8, 9, 11)'])[0]).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatios(sharedStyles.link, ['rgb(8, 9, 11)'])[0]).toBeGreaterThanOrEqual(4.5)
+    await expect(feature.locator('.workbook-product-card').nth(0)).toContainText('January 15, 2027')
     await expect(feature.locator('.workbook-product-card').nth(1)).toContainText('Ships by February 1, 2027')
-    await expect(feature.locator('.workbook-presale-disclosure').first()).toContainText('January 15, 2027')
-    await expect(feature.locator('.workbook-presale-disclosure').first()).toContainText('notified of fulfillment delays')
-    await expect(feature.locator('.workbook-presale-disclosure').nth(1)).toContainText('Shipping deadline: February 1, 2027')
-    await expect(feature.locator('.workbook-presale-disclosure').nth(1)).toContainText('Shipping charges and applicable taxes are separate')
-    await expect(feature.locator('.workbook-presale-disclosure').nth(1)).toContainText('not a guaranteed delivery date')
-    await expect(feature.locator('.workbook-presale-disclosure').first()).toContainText('PDF email delivery is manual, not automated.')
-    await expect(feature.getByText(/licensed for individual, personal use/)).toBeVisible()
-    await expect(feature.getByText(/Organizations interested in group distribution or classroom use/)).toBeVisible()
-    await expect(feature.locator('.workbook-academy-link')).toHaveCount(path.includes('senior-digital-safety') ? 0 : 1)
-    if (path.includes('senior-digital-safety')) {
-      await expect(feature.getByText(/Stay Safe on Your Smartphone workshop/)).toBeVisible()
-    }
+    await expect(feature.locator('.workbook-product-card').nth(1)).toContainText('Shipping charged separately')
+    await expect(feature.locator('.workbook-shared-disclosure').getByRole('link', { name: 'Preorder and Refund Policy' })).toHaveAttribute('href', '/terms/#digital-confidence-workbook-refund-cancellation-policy')
+    await expect(feature.locator('.workbook-shared-disclosure').getByRole('link', { name: 'Digital Personal-Use License' })).toHaveAttribute('href', '/terms/#digital-confidence-workbook-personal-use-license')
+    await expect(feature.locator('.workbook-shared-disclosure').getByRole('link', { name: 'Shipping and tax information' })).toHaveAttribute('href', '/terms/#purchases-and-checkout')
+    await expect(feature).not.toContainText(/not a previous selling price|delivery is not automated|pending owner approval/)
+    if (path.includes('senior-digital-safety')) await expect(feature.getByText(/Stay Safe on Your Smartphone workshop/)).toBeVisible()
   }
   await page.goto('/?preview=full')
-  await page.locator('.workbook-presale-disclosure').first().getByRole('link', { name: 'Refund & Cancellation Policy' }).click()
+  await page.locator('.workbook-shared-disclosure').getByRole('link', { name: 'Preorder and Refund Policy' }).click()
   await expect(page).toHaveURL(/\/terms\/#digital-confidence-workbook-refund-cancellation-policy$/)
   await expect(page.locator('#digital-confidence-workbook-refund-cancellation-policy')).toBeInViewport()
   await page.goto('/?preview=full')
-  await page.locator('.workbook-license').getByRole('link', { name: 'View the personal-use license in our Terms' }).click()
+  await page.locator('.workbook-shared-disclosure').getByRole('link', { name: 'Digital Personal-Use License' }).click()
   await expect(page).toHaveURL(/\/terms\/#digital-confidence-workbook-personal-use-license$/)
   await expect(page.locator('#digital-confidence-workbook-personal-use-license')).toBeInViewport()
   await page.setViewportSize({ width: 1440, height: 900 })

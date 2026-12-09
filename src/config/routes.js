@@ -8,6 +8,8 @@ export const healthCheckIntakePath = '/website-health-check/intake'
 export const routes = {
   [healthCheckIntakePath]: ['Website Health Check Intake', 'Send the website details Digital Bloom needs to complete your Website Health Check.'],
   '/': ['Professional Website Services & Digital Safety Education', 'Professional website services and practical digital safety education to help businesses and individuals navigate technology with confidence.'],
+  '/digital-confidence-workbook': ['Digital Confidence Workbook', 'Explore the Digital Confidence Workbook, its practical digital safety topics, presale editions, fulfillment dates, and purchase terms.'],
+  '/for-beauty-pros': ['For Beauty Pros', 'Explore Digital Bloom website services, technology support, and technology and AI education for beauty professionals.'],
   '/services': ['Services', 'Explore Digital Bloom website assessments, design and development, virtual event support, creator services, and digital safety education.'],
   '/contact': ['Request Assistance', 'Tell Digital Bloom what you need help with. We respond within one business day.'],
   '/privacy': ['Privacy Policy', 'Read how Digital Bloom handles information from forms, signups, and purchases.'],

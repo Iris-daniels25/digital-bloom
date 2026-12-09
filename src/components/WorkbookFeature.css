@@ -70,7 +70,7 @@
 .workbook-copy .workbook-framework { color: #ffd2e2; font-weight: 650; }
 .workbook-copy .button { margin-top: .5rem; }
 .workbook-feature a:focus-visible { outline: 3px solid #ffb3cf; outline-offset: 4px; }
-.workbook-academy-link {
+.workbook-learn-more {
   display: inline-block;
   margin-top: .5rem;
   color: #ffd2e2;
@@ -87,6 +87,8 @@
   min-width: 0;
 }
 .workbook-product-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: clamp(1rem, 2vw, 1.5rem);
   border: 1px solid #57404d;
@@ -120,26 +122,13 @@
   font-size: 1.65rem;
 }
 .workbook-product-price span { color: #ded8dd; font-size: .9rem; }
-.workbook-planned-price { color: #ded8dd; font-size: .9rem; }
-.workbook-product-card > p,
-.workbook-license p { color: #e6dfe3; line-height: 1.55; }
-.workbook-license {
-  margin: 1rem 0;
-  padding: .8rem;
-  border-left: 3px solid #ce6d96;
-  background: #211a20;
-  font-size: .9rem;
-}
-.workbook-license p { margin: 0 0 .6rem; }
-.workbook-license p:last-of-type { margin-bottom: .6rem; }
-.workbook-license a,
-.workbook-presale-disclosure a {
-  color: #ffd2e2;
-  font-weight: 650;
-  text-underline-offset: .2em;
-}
+.workbook-product-card > p { color: #e6dfe3; line-height: 1.55; }
+.workbook-product-format { margin: .1rem 0 .55rem; }
+.workbook-fulfillment { min-height: 3.1em; margin: 0 0 .65rem; }
 .workbook-feature .workbook-product-card .workbook-purchase-button {
-  margin: .5rem 0 .75rem;
+  width: 100%;
+  min-height: 48px;
+  margin: auto 0 .45rem;
   border: 1px solid #ffd2e2;
   border-radius: 4px;
   background: linear-gradient(135deg, #c92d49, #b51e53);
@@ -150,17 +139,21 @@
   background: #a51d46;
 }
 .workbook-purchase-button[disabled] { cursor: not-allowed; opacity: .7; }
-.workbook-presale-disclosure {
-  padding: .85rem;
-  border: 1px solid #57404d;
-  border-radius: 7px;
-  background: #211a20;
-  color: #f0e9ed;
-  font-size: .88rem;
-  line-height: 1.5;
+.workbook-purchase-note { margin: 0; color: #e6dfe3; font-size: .9rem; line-height: 1.5; }
+.workbook-shared-disclosure {
+  grid-column: 1 / -1;
+  margin: -.25rem 0 0;
+  color: #e6dfe3;
+  font-size: .92rem;
+  line-height: 1.55;
+  text-align: center;
 }
-.workbook-presale-disclosure p { margin: 0 0 .5rem; }
-.workbook-presale-disclosure p:last-child { margin-bottom: 0; }
+.workbook-shared-disclosure a {
+  color: #ffd2e2;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .workbook-feature-academy { width: 100%; margin: 2rem 0 4rem; }
 .academy-page .workbook-feature { font-size: 1rem; line-height: 1.65; }
 .academy-page .workbook-copy h2 { font-size: clamp(2rem, 4vw, 3rem); }
@@ -178,4 +171,5 @@
 @media (max-width: 520px) {
   .workbook-feature { width: 92vw; padding: 1rem; }
   .workbook-visual { padding: .25rem; }
+  .workbook-shared-disclosure { text-align: left; }
 }

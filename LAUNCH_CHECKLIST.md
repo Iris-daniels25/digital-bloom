@@ -10,6 +10,10 @@
 - [x] Preserve Coming Soon and scope publishing to an explicit manual dispatch.
 - [x] Add mocked regression coverage and build artifact checks.
 - [x] Add the two owner-authorized workbook editions, prices, Stripe destinations, confirmed fulfillment dates, presale disclosures and dedicated refund policy to the full-site preview. The workbook mockup remains unchanged.
+- [x] Refine homepage positioning, service pillars, Health Check, Academy, workbook, audience and mission sections.
+- [x] Add `/digital-confidence-workbook/` and `/for-beauty-pros/`, route metadata and static output; preserve SkinSense, survey and existing signup paths.
+- [x] Verify lint, production build, all 13 generated routes, and the 24-test Playwright suite.
+- [x] Capture and visually inspect before/after homepage screenshots and desktop/tablet/mobile screenshots of both new pages in `docs/website-refinement-screenshots/`.
 
 ## Before taking bookings or payments
 
@@ -41,3 +45,7 @@
 - [ ] Open home, service routes, Contact, policy pages, SkinSense, assets and a genuine bad URL on the custom domain. Check mobile navigation, checkout restrictions and approved actions.
 - [ ] Check provider availability and monitoring. Run any production submission only with explicit authorization. Restrict or stop the old public development preview once the owner no longer needs it.
 - [ ] If a blocking regression appears, disable affected Stripe links in the dashboard, restore the last known-good Coming Soon revision/artifact and manually dispatch it after authorization. Verify the public homepage, privacy page and query override behavior afterwards.
+
+## Homepage refinement release-candidate notes — 2026-12-09
+
+The full-site changes remain behind website-wide Coming Soon mode. Direct route, responsive, checkout-link and signup acknowledgment tests passed locally, but do not represent live provider delivery, a public GitHub Pages test, or a real purchase. The new pages are not launch authorization. See the latest `audit.md` entry and `REMEDIATION_REPORT.md` for the command results, screenshot paths and outstanding owner operations.

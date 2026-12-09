@@ -21,7 +21,7 @@ export const workbookProducts = [
     refundTerms: [
       'Cancel before digital delivery for a full refund.',
       'Customers will be notified of fulfillment delays and applicable cancellation and refund options.',
-      'Post-delivery digital refund terms are pending owner approval. Applicable consumer rights are not limited.',
+      'Applicable consumer rights are not limited.',
     ],
   },
   {
@@ -40,7 +40,7 @@ export const workbookProducts = [
       'Cancel before shipment for a full refund.',
       'Damaged or incorrect orders are eligible for an appropriate replacement or refund.',
       'Customers will be notified of fulfillment delays and applicable cancellation and refund options.',
-      'Return terms for other reasons are pending owner approval. Applicable consumer rights are not limited.',
+      'Applicable consumer rights are not limited.',
     ],
   },
 ]

@@ -11,6 +11,7 @@ export const healthCheckIntakeDeadline = 'Required website information must be s
 export const healthCheckExpirationDisclosure = 'Incomplete orders will be closed and become non-refundable, subject to applicable law.'
 export const healthCheckRefundPolicyId = 'website-health-check-refund-cancellation-policy'
 export const healthCheckRefundPolicyHref = `/terms/#${healthCheckRefundPolicyId}`
+export const healthCheckCreditId = 'website-health-check-project-credit'
 
 export const healthCheckIntakeDisclosure = `${healthCheckIntakeDeadline} ${healthCheckExpirationDisclosure}`
 
