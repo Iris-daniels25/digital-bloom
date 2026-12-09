@@ -46,7 +46,7 @@ test('routes, legacy bookmarks and invalid destinations', async ({ page }) => {
 })
 
 test('homepage positioning, pillars, audience content and navigation are concise', async ({ page }) => {
-  expect(COMING_SOON_ENABLED).toBe(true)
+  expect(COMING_SOON_ENABLED).toBe(false)
   for (const width of [1440, 768]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/?preview=full')
@@ -89,6 +89,12 @@ test('homepage positioning, pillars, audience content and navigation are concise
   await page.goto('/for-beauty-pros/?preview=full')
   await expect(page.getByRole('heading', { name: 'Technology support for the way you work.' })).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'For Beauty Pros' })).toHaveAttribute('aria-current', 'page')
+})
+
+test('full homepage is active without a preview query', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.lotus-hero h1')).toHaveText('Technology made simple.Confidence made possible.')
+  await expect(page.locator('#launch-name')).toHaveCount(0)
 })
 
 test('new product pages render on direct load and refresh with preserved beauty and SkinSense paths', async ({ page }) => {
@@ -179,11 +185,15 @@ test('package prices and payment gates', async ({ page }) => {
   await expect(page.getByText('Selected package:')).toContainText('Webinar Pro')
 })
 
-for (const [name, path, id, selector, formType, source, consentType] of [
-  ['Coming Soon', '/?preview=reset', 'launch-name', 'form', 'coming-soon-signup', 'Coming Soon Signup', 'digital-bloom-launch-updates'],
+const signupJourneys = [
+  ...(COMING_SOON_ENABLED ? [
+    ['Coming Soon', '/?preview=reset', 'launch-name', 'form', 'coming-soon-signup', 'Coming Soon Signup', 'digital-bloom-launch-updates'],
+  ] : []),
   ['Community', '/?preview=full#community', 'name', '.community-form', 'homepage-community-signup', 'Homepage Community Signup', 'digital-bloom-community-updates'],
   ['SkinSense', '/skinsense/?preview=full', 'skinsense-first-name', '.skinsense-waitlist-form', 'skinsense-waitlist', 'SkinSense Waitlist', 'skinsense-product-updates'],
-]) {
+]
+
+for (const [name, path, id, selector, formType, source, consentType] of signupJourneys) {
   test(`${name} rejects an unacknowledged signup and retries without losing entries`, async ({ page }) => {
     let requests = 0
     await page.route('https://formspree.io/f/mockinquiry', async route => {
