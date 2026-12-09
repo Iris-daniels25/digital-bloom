@@ -48,4 +48,15 @@
 
 ## Homepage refinement release-candidate notes — 2026-12-09
 
-The full-site changes remain behind website-wide Coming Soon mode. Direct route, responsive, checkout-link and signup acknowledgment tests passed locally, but do not represent live provider delivery, a public GitHub Pages test, or a real purchase. The new pages are not launch authorization. See the latest `audit.md` entry and `REMEDIATION_REPORT.md` for the command results, screenshot paths and outstanding owner operations.
+At the time of this refinement, the full-site changes were behind website-wide Coming Soon mode. Direct route, responsive, checkout-link and signup acknowledgment tests passed locally, but did not represent live provider delivery, a public GitHub Pages test, or a real purchase. The production launch state and current deployment blocker are recorded below and in the latest `audit.md` entry.
+
+## Production launch checkpoint — 2026-12-09
+
+- **Owner confirmation:** The owner authorized production and confirmed the external Stripe, form, business-policy and fulfillment checklist is complete. No live payment or form submission was performed in this release.
+- **Rollback point:** Production before this release was `2535433389f2c5855df5171b76ee5659f9c1a885`.
+- **Release candidate:** `main` is at merge commit `b1f1adbea5884aa4ec45b8fd7b236f7d01be42c7`; `COMING_SOON_ENABLED` is false. The Codespaces preview port was confirmed private.
+- **Verified:** Lint, production-configured build, all 13 static routes, metadata/sitemap/404 checks, 24/24 Playwright tests, zero dependency vulnerabilities, and all three authorized Stripe URLs returned HTTP 200 without starting a payment. Production form configuration is present in the Pages workflow and built bundle.
+- **CI:** Main push workflow run `48345880836` completed successfully. Its push event only ran the build job; it did not deploy.
+- **Blocked:** Manual `workflow_dispatch` for `deploy.yml` was denied with HTTP 403 by the current GitHub token. No deployment run was created. Production therefore remains on the prior release; the workbook route still returns 404.
+- [ ] Obtain an authorized GitHub Actions workflow-dispatch permission and run the `main` deployment workflow.
+- [ ] After deployment, verify the live homepage, every route and refresh, checkout links, policy links, workbook image, HTTPS, sitemap, robots, canonical metadata, and true 404 responses. Confirm the full homepage is live and no development preview code is in the production bundle.
